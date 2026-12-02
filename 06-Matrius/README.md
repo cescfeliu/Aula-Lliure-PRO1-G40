@@ -200,3 +200,10 @@ int main() {
 * Una matriu $m \times n$ es declara amb `Matriu mat(m, Fila(n));`.
 * Recórrer una fila, columna o diagonal costa $O(n)$ o $O(m)$; recórrer tota la matriu costa $O(m \cdot n)$.
 * Fes servir **disseny descendent (Top-Down)**: escriu primer el `main()` i delega cada subtasca en una funció.
+
+## 9. Exercicis Classe
+- P28318 - Files i columnes
+- P27498 - Matriu transposta
+- P42596 - Control C401B
+- P88905 - Productes de matrius qualssevol
+- X17276 - Diagonals creixents

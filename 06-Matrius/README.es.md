@@ -200,3 +200,10 @@ int main() {
 * Una matriz $m \times n$ se declara con `Matriz mat(m, Fila(n));`.
 * Recorrer una fila, columna o diagonal cuesta $O(n)$ o $O(m)$; recorrer toda la matriz cuesta $O(m \cdot n)$.
 * Usa **diseño descendente (Top-Down)**: escribe primero el `main()` y delega cada subtarea en una función.
+
+## 9. Ejercicios Clase
+- P28318 - Files i columnes (Filas y columnas)
+- P27498 - Matriu transposta (Matriz traspuesta)
+- P42596 - Control C401B
+- P88905 - Productes de matrius qualssevol (Productos de matrices cualesquiera)
+- X17276 - Diagonals creixents (Diagonales crecientes)
