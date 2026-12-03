@@ -9,13 +9,18 @@ int main() {
     int n;
     cin >> n;
 
-    vector<int> seq(n); // reservem espai d'entrada
+    // Creem un vector de mida n per guardar tota la seqüència
+    vector<int> seq(n);
     for (int i = 0; i < n; i++) {
         cin >> seq[i];
     }
+
+    // L'últim element és a la posició n - 1 (o seq.back())
     const int ultim = seq.back();
     int iguals_a_lultim = 0;
-    for (int i = 0; i < int(seq.size()-1); i++) {
+
+    // Recorrem fins a n - 1 (excloent l'últim, per no comptar-lo a ell mateix!)
+    for (int i = 0; i < int(seq.size()) - 1; i++) {
         if (seq[i] == ultim) {
             iguals_a_lultim++;
         }
