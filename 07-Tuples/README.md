@@ -130,4 +130,4 @@ Racional total = {0, 1};
 - P45616 - Rellotge
 - P84786 - Cercles (1)
 - P90532 - Països i províncies (1)
-- S71653 - Cases i pobles
+- P56635 - Rectangles (1)
