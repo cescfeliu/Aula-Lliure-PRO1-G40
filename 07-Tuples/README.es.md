@@ -130,4 +130,4 @@ Racional total = {0, 1};
 - P45616 - Rellotge (Reloj)
 - P84786 - Cercles (1) (Círculos (1))
 - P90532 - Països i províncies (1) (Países y provincias (1))
-- S68761 - Cerca per Edat (Búsqueda por Edad)
+- S71653 - Cases i pobles (Casas y pueblos)
