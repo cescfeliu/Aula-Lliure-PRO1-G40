@@ -127,7 +127,7 @@ Racional total = {0, 1};
 
 ## 9. Ejercicios Clase
 - P46254 - Distància entre dos punts (Distancia entre dos puntos)
+- X82451 - Point inside a rectangle (Punto dentro de un rectángulo)
 - P45616 - Rellotge (Reloj)
+- P56358 - Sumar i restar un segon (Sumar y restar un segundo)
 - P84786 - Cercles (1) (Círculos (1))
-- P90532 - Països i províncies (1) (Países y provincias (1))
-- P56635 - Rectangles (1) (Rectángulos (1))
