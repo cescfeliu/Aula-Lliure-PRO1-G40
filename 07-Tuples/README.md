@@ -124,3 +124,10 @@ Racional total = {0, 1};
 * Els camps s'accedeixen amb `.`, i en vectors de tuples amb `v[i].camp`.
 * Per ordenar un `vector<Tupla>` amb `sort()`, escriu una funció `cmp(const Tupla& a, const Tupla& b)`.
 * `push_back()` i `pop_back()` permeten fer créixer o reduir un vector al final en $O(1)$.
+
+## 9. Exercicis Classe
+- P46254 - Distància entre dos punts
+- P45616 - Rellotge
+- P84786 - Cercles (1)
+- P90532 - Països i províncies (1)
+- S68761 - Cerca per Edat
