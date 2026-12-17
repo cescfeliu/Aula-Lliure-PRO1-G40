@@ -15,7 +15,7 @@ while (i <= n) {
 ```
 
 ### Exemples clàssics d'eficiència amb `while`
-* **MCD (Algorisme d'Euclides):** la versió amb mòdul (`a % b`) triga com a màxim $5 \log_{10}(b)$ iteracions, molt més ràpida que anar restant:
+* **MCD (Algorisme d'Euclides):** la versió amb mòdul (`a % b`) triga com a màxim `5 log₁₀(b)` iteracions, molt més ràpida que anar restant:
   ```cpp
   while (b != 0) {
       int r = a % b;
@@ -24,7 +24,7 @@ while (i <= n) {
   }
   // el resultat queda a 'a'
   ```
-* **Nombres primers:** si `n` no és primer, té algun divisor $\le \sqrt{n}$. N'hi ha prou amb comprovar `divisor * divisor <= n`:
+* **Nombres primers:** si `n` no és primer, té algun divisor `≤ √n`. N'hi ha prou amb comprovar `divisor * divisor <= n`:
   ```cpp
   int d = 2;
   bool es_primer = (n != 1);

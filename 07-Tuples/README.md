@@ -84,8 +84,8 @@ sort(v_prod.begin(), v_prod.end(), cmp);
 
 Quan no sabem per endavant quants elements tindrà un vector:
 
-* `v.push_back(x)`: afegeix `x` al **final** del vector (la mida creix en `1`). Cost mitjà: **$O(1)$**.
-* `v.pop_back()`: elimina l'**últim** element (el vector no pot ser buit). Cost: **$O(1)$**.
+* `v.push_back(x)`: afegeix `x` al **final** del vector (la mida creix en `1`). Cost mitjà: **`O(1)`**.
+* `v.pop_back()`: elimina l'**últim** element (el vector no pot ser buit). Cost: **`O(1)`**.
 
 ```cpp
 vector<int> v;        // vector buit
@@ -123,7 +123,7 @@ Racional total = {0, 1};
 * Una tupla (`struct`) agrupa camps de tipus diferents sota un mateix tipus (`NomMajuscula`).
 * Els camps s'accedeixen amb `.`, i en vectors de tuples amb `v[i].camp`.
 * Per ordenar un `vector<Tupla>` amb `sort()`, escriu una funció `cmp(const Tupla& a, const Tupla& b)`.
-* `push_back()` i `pop_back()` permeten fer créixer o reduir un vector al final en $O(1)$.
+* `push_back()` i `pop_back()` permeten fer créixer o reduir un vector al final en `O(1)`.
 
 ## 9. Exercicis Classe
 - [P46254 - Distància entre dos punts](https://jutge.org/problems/P46254_ca)

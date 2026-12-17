@@ -42,27 +42,27 @@ Matriz mat(3, Fila(2, 0));
 | **Acceso a una fila** | `mat[i]` | Devuelve la fila `i` (es de tipo `Fila`). |
 | **Acceso a una casilla** | `mat[i][j]` | Elemento de la fila `i` y columna `j`. |
 
-> **Memoria:** Una matriz cuadrada $n \times n$ guarda $n^2$ valores (espacio $O(n^2)$). Por ejemplo, una matriz de $10\,000 \times 10\,000$ enteros ocupa unos 400 MB.
+> **Memoria:** Una matriz cuadrada `n × n` guarda `n²` valores (espacio `O(n²)`). Por ejemplo, una matriz de 10.000 × 10.000 enteros ocupa unos 400 MB.
 
 ## 3. Recorridos básicos y coste
 
-Sea `mat` una matriz de `m` filas y `n` columnas ($0 \le i < m$, $0 \le j < n$):
+Sea `mat` una matriz de `m` filas y `n` columnas (`0 ≤ i < m`, `0 ≤ j < n`):
 
-* **Recorrer la fila `i`** — $O(n)$:
+* **Recorrer la fila `i`** — `O(n)`:
   ```cpp
   for (int j = 0; j < n; ++j) {
       // tratar mat[i][j]
   }
   ```
 
-* **Recorrer la columna `j`** — $O(m)$:
+* **Recorrer la columna `j`** — `O(m)`:
   ```cpp
   for (int i = 0; i < m; ++i) {
       // tratar mat[i][j]
   }
   ```
 
-* **Recorrer las diagonales (en matrices cuadradas $m = n$)** — $O(n)$:
+* **Recorrer las diagonales (en matrices cuadradas `m = n`)** — `O(n)`:
   ```cpp
   // Diagonal principal
   for (int i = 0; i < n; ++i) {
@@ -75,7 +75,7 @@ Sea `mat` una matriz de `m` filas y `n` columnas ($0 \le i < m$, $0 \le j < n$):
   }
   ```
 
-* **Recorrer toda la matriz** — $O(m \cdot n)$:
+* **Recorrer toda la matriz** — `O(m · n)`:
   ```cpp
   for (int i = 0; i < m; ++i) {
       for (int j = 0; j < n; ++j) {
@@ -128,7 +128,7 @@ Matriz identidad(int n) {
 
 ### Matrices de Hankel (esquema de búsqueda en 2D)
 
-Una matriz cuadrada $m \times m$ es de **Hankel** si todas las anti-diagonales tienen valores iguales, es decir, `mat[i][j] == mat[i-1][j+1]` para todo $1 \le i < m$ y $0 \le j < m - 1$.
+Una matriz cuadrada `m × m` es de **Hankel** si todas las anti-diagonales tienen valores iguales, es decir, `mat[i][j] == mat[i-1][j+1]` para todo `1 ≤ i < m` y `0 ≤ j < m - 1`.
 
 Cuando encontramos un error, detenemos **ambos bucles** enseguida:
 
@@ -149,13 +149,13 @@ bool es_hankel(const Matriz& mat) {
 }
 ```
 
-* **Peor caso:** $O(m^2)$ (si es de Hankel, revisa todas las casillas).
+* **Peor caso:** `O(m²)` (si es de Hankel, revisa todas las casillas).
 
 ## 6. Diseño descendente (Top-Down) y producto de matrices
 
 Para resolver problemas complejos, empezamos por el `main()` dividiendo el problema en subtareas y refinando cada subtarea en una función pequeña y clara.
 
-Por ejemplo, para multiplicar una matriz $A$ ($m \times k$) por una matriz $B$ ($k \times n$), cada casilla $C[i][j]$ es el producto escalar de la fila $i$ de $A$ por la columna $j$ de $B$:
+Por ejemplo, para multiplicar una matriz `A` (`m × k`) por una matriz `B` (`k × n`), cada casilla `C[i][j]` es el producto escalar de la fila `i` de `A` por la columna `j` de `B`:
 
 ```cpp
 int producto_escalar(const Matriz& a, const Matriz& b, int i, int j) {
@@ -185,20 +185,20 @@ int main() {
 }
 ```
 
-* **¿Por qué pasamos las matrices enteras y los índices `i`, `j`?** Porque con `const Matriz&` evitamos copiar filas o columnas en cada una de las $m \cdot n$ llamadas.
-* **Coste del producto:** $m \cdot k \cdot n$ pasos. Para matrices cuadradas $n \times n$, es **$O(n^3)$**.
+* **¿Por qué pasamos las matrices enteras y los índices `i`, `j`?** Porque con `const Matriz&` evitamos copiar filas o columnas en cada una de las `m · n` llamadas.
+* **Coste del producto:** `m · k · n` pasos. Para matrices cuadradas `n × n`, es **`O(n³)`**.
 
 ## 7. Errores habituales
 
-* **Confundir filas y columnas:** `mat.size()` son las filas (`m`) y `mat[0].size()` las columnas (`n`). Comprueba siempre que $0 \le i < m$ y $0 \le j < n$.
-* **Pasar matrices por valor:** Olvidar `&` en `const Matriz&` copia toda la matriz ($m \cdot n$ elementos) en cada llamada.
+* **Confundir filas y columnas:** `mat.size()` son las filas (`m`) y `mat[0].size()` las columnas (`n`). Comprueba siempre que `0 ≤ i < m` y `0 ≤ j < n`.
+* **Pasar matrices por valor:** Olvidar `&` en `const Matriz&` copia toda la matriz (`m · n` elementos) en cada llamada.
 * **Acceder a `mat[0]` en una matriz vacía:** Si `m == 0`, `mat[0].size()` provoca un *Segmentation Fault*.
 
 ## 8. Ideas clave
 
 * Define `typedef vector<int> Fila;` y `typedef vector<Fila> Matriz;` para escribir código claro.
-* Una matriz $m \times n$ se declara con `Matriz mat(m, Fila(n));`.
-* Recorrer una fila, columna o diagonal cuesta $O(n)$ o $O(m)$; recorrer toda la matriz cuesta $O(m \cdot n)$.
+* Una matriz `m × n` se declara con `Matriz mat(m, Fila(n));`.
+* Recorrer una fila, columna o diagonal cuesta `O(n)` o `O(m)`; recorrer toda la matriz cuesta `O(m · n)`.
 * Usa **diseño descendente (Top-Down)**: escribe primero el `main()` y delega cada subtarea en una función.
 
 ## 9. Ejercicios Clase

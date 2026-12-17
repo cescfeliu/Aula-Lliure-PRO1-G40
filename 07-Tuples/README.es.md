@@ -84,8 +84,8 @@ sort(v_prod.begin(), v_prod.end(), cmp);
 
 Cuando no sabemos de antemano cuántos elementos tendrá un vector:
 
-* `v.push_back(x)`: añade `x` al **final** del vector (el tamaño crece en `1`). Coste promedio: **$O(1)$**.
-* `v.pop_back()`: elimina el **último** elemento (el vector no puede estar vacío). Coste: **$O(1)$**.
+* `v.push_back(x)`: añade `x` al **final** del vector (el tamaño crece en `1`). Coste promedio: **`O(1)`**.
+* `v.pop_back()`: elimina el **último** elemento (el vector no puede estar vacío). Coste: **`O(1)`**.
 
 ```cpp
 vector<int> v;        // vector vacío
@@ -123,7 +123,7 @@ Racional total = {0, 1};
 * Una tupla (`struct`) agrupa campos de tipos diferentes bajo un mismo tipo (`NombreMayuscula`).
 * Se accede a los campos con `.`, y en vectores de tuplas con `v[i].campo`.
 * Para ordenar un `vector<Tupla>` con `sort()`, escribe una función `cmp(const Tupla& a, const Tupla& b)`.
-* `push_back()` y `pop_back()` permiten hacer crecer o reducir un vector al final en $O(1)$.
+* `push_back()` y `pop_back()` permiten hacer crecer o reducir un vector al final en `O(1)`.
 
 ## 9. Ejercicios Clase
 - [P46254 - Distància entre dos punts (Distancia entre dos puntos)](https://jutge.org/problems/P46254_ca)

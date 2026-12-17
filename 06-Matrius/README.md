@@ -42,27 +42,27 @@ Matriu mat(3, Fila(2, 0));
 | **Accés a una fila** | `mat[i]` | Retorna la fila `i` (és de tipus `Fila`). |
 | **Accés a una casella** | `mat[i][j]` | Element de la fila `i` i columna `j`. |
 
-> **Memòria:** Una matriu quadrada $n \times n$ guarda $n^2$ valors (espai $O(n^2)$). Per exemple, una matriu de $10\,000 \times 10\,000$ enters ocupa uns 400 MB.
+> **Memòria:** Una matriu quadrada `n × n` guarda `n²` valors (espai `O(n²)`). Per exemple, una matriu de 10.000 × 10.000 enters ocupa uns 400 MB.
 
 ## 3. Recorreguts bàsics i cost
 
-Sigui `mat` una matriu de `m` files i `n` columnes ($0 \le i < m$, $0 \le j < n$):
+Sigui `mat` una matriu de `m` files i `n` columnes (`0 ≤ i < m`, `0 ≤ j < n`):
 
-* **Recórrer la fila `i`** — $O(n)$:
+* **Recórrer la fila `i`** — `O(n)`:
   ```cpp
   for (int j = 0; j < n; ++j) {
       // tractar mat[i][j]
   }
   ```
 
-* **Recórrer la columna `j`** — $O(m)$:
+* **Recórrer la columna `j`** — `O(m)`:
   ```cpp
   for (int i = 0; i < m; ++i) {
       // tractar mat[i][j]
   }
   ```
 
-* **Recórrer les diagonals (en matrius quadrades $m = n$)** — $O(n)$:
+* **Recórrer les diagonals (en matrius quadrades `m = n`)** — `O(n)`:
   ```cpp
   // Diagonal principal
   for (int i = 0; i < n; ++i) {
@@ -75,7 +75,7 @@ Sigui `mat` una matriu de `m` files i `n` columnes ($0 \le i < m$, $0 \le j < n$
   }
   ```
 
-* **Recórrer tota la matriu** — $O(m \cdot n)$:
+* **Recórrer tota la matriu** — `O(m · n)`:
   ```cpp
   for (int i = 0; i < m; ++i) {
       for (int j = 0; j < n; ++j) {
@@ -128,7 +128,7 @@ Matriu identitat(int n) {
 
 ### Matrius de Hankel (esquema de cerca en 2D)
 
-Una matriu quadrada $m \times m$ és de **Hankel** si totes les anti-diagonals tenen valors iguals, és a dir, `mat[i][j] == mat[i-1][j+1]` per a tot $1 \le i < m$ i $0 \le j < m - 1$.
+Una matriu quadrada `m × m` és de **Hankel** si totes les anti-diagonals tenen valors iguals, és a dir, `mat[i][j] == mat[i-1][j+1]` per a tot `1 ≤ i < m` i `0 ≤ j < m - 1`.
 
 Quan trobem un error, aturem **tots dos bucles** de seguida:
 
@@ -149,13 +149,13 @@ bool es_hankel(const Matriu& mat) {
 }
 ```
 
-* **Pitjor cas:** $O(m^2)$ (si és de Hankel, revisa totes les caselles).
+* **Pitjor cas:** `O(m²)` (si és de Hankel, revisa totes les caselles).
 
 ## 6. Disseny descendent (Top-Down) i producte de matrius
 
 Per resoldre problemes complexos, comencem pel `main()` dividint el problema en subtasques i refinant cada subtasca en una funció petita i clara.
 
-Per exemple, per multiplicar una matriu $A$ ($m \times k$) per una matriu $B$ ($k \times n$), cada casella $C[i][j]$ és el producte escalar de la fila $i$ d'$A$ per la columna $j$ de $B$:
+Per exemple, per multiplicar una matriu `A` (`m × k`) per una matriu `B` (`k × n`), cada casella `C[i][j]` és el producte escalar de la fila `i` d'`A` per la columna `j` de `B`:
 
 ```cpp
 int producte_escalar(const Matriu& a, const Matriu& b, int i, int j) {
@@ -185,20 +185,20 @@ int main() {
 }
 ```
 
-* **Per què passem les matrius senceres i els índexs `i`, `j`?** Perquè amb `const Matriu&` evitem copiar files o columnes a cada una de les $m \cdot n$ crides.
-* **Cost del producte:** $m \cdot k \cdot n$ passos. Per a matrius quadrades $n \times n$, és **$O(n^3)$**.
+* **Per què passem les matrius senceres i els índexs `i`, `j`?** Perquè amb `const Matriu&` evitem copiar files o columnes a cada una de les `m · n` crides.
+* **Cost del producte:** `m · k · n` passos. Per a matrius quadrades `n × n`, és **`O(n³)`**.
 
 ## 7. Errors habituals
 
-* **Confondre files i columnes:** `mat.size()` són les files (`m`) i `mat[0].size()` les columnes (`n`). Comprova sempre que $0 \le i < m$ i $0 \le j < n$.
-* **Passar matrius per valor:** Oblidar `&` a `const Matriu&` copia tota la matriu ($m \cdot n$ elements) a cada crida.
+* **Confondre files i columnes:** `mat.size()` són les files (`m`) i `mat[0].size()` les columnes (`n`). Comprova sempre que `0 ≤ i < m` i `0 ≤ j < n`.
+* **Passar matrius per valor:** Oblidar `&` a `const Matriu&` copia tota la matriu (`m · n` elements) a cada crida.
 * **Accedir a `mat[0]` en una matriu buida:** Si `m == 0`, `mat[0].size()` provoca un *Segmentation Fault*.
 
 ## 8. Idees clau
 
 * Defineix `typedef vector<int> Fila;` i `typedef vector<Fila> Matriu;` per escriure codi clar.
-* Una matriu $m \times n$ es declara amb `Matriu mat(m, Fila(n));`.
-* Recórrer una fila, columna o diagonal costa $O(n)$ o $O(m)$; recórrer tota la matriu costa $O(m \cdot n)$.
+* Una matriu `m × n` es declara amb `Matriu mat(m, Fila(n));`.
+* Recórrer una fila, columna o diagonal costa `O(n)` o `O(m)`; recórrer tota la matriu costa `O(m · n)`.
 * Fes servir **disseny descendent (Top-Down)**: escriu primer el `main()` i delega cada subtasca en una funció.
 
 ## 9. Exercicis Classe

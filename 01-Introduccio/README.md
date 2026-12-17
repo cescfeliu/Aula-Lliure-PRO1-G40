@@ -56,7 +56,7 @@ Un **tipus de dades** defineix el conjunt de valors possibles i les operacions q
 
 | Tipus | Què representa | Operadors / Notes | Exemple |
 | :--- | :--- | :--- | :--- |
-| `int` | Enters (32 bits) | `+`, `-`, `*`, `/` (divisió entera), `%` (residu). Rang: $[-2^{31}, 2^{31}-1]$. | `13 / 3` → `4`, `13 % 3` → `1` |
+| `int` | Enters (32 bits) | `+`, `-`, `*`, `/` (divisió entera), `%` (residu). Rang: `[-2³¹, 2³¹ - 1]`. | `13 / 3` → `4`, `13 % 3` → `1` |
 | `double` | Reals (IEEE 754) | `+`, `-`, `*`, `/` (divisió real). | `13.0 / 4.0` → `3.25` |
 | `bool` | Booleans | Valors `true` / `false`. Operadors: `not`, `and`, `or`. | `(a != b) and (x > 0)` |
 | `char` | Caràcters | Codificats com a enters (ASCII). Lletres i dígits són consecutius. | `'A'`, `'z'`, `'3'` |

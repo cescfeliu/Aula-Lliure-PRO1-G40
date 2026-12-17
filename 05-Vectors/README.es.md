@@ -185,21 +185,21 @@ int busqueda_lineal(const vector<int>& v, int x) {
 > **Importante (evaluación en cortocircuito):** En `i < n and v[i] != x`, si `i == n`, la segunda condición no se evalúa. Escribir `while (v[i] != x and i < n)` es un **error grave**: cuando `x` no está en el vector, accede a `v[n]` (fuera de rango).
 
 * **Mejor caso:** `x` está en la posición `0` → `1` comprobación.
-* **Peor caso:** `x` está al final o no está → `n` comprobaciones. Es un algoritmo **$O(n)$**.
+* **Peor caso:** `x` está al final o no está → `n` comprobaciones. Es un algoritmo **`O(n)`**.
 
-## 9. Coste de los algoritmos (Notación $O$ grande)
+## 9. Coste de los algoritmos (Notación `O` grande)
 
 La **complejidad temporal** mide cómo crece el número de pasos (comparaciones, accesos) en función del tamaño de la entrada `n`, quedándonos con el término dominante e ignorando constantes:
 
 | Notación | Crecimiento | Ejemplo |
 | :--- | :--- | :--- |
-| $O(1)$ | Constante | Acceder a `v[i]` |
-| $O(\log n)$ | Logarítmico (muy lento) | Dividir el problema por la mitad |
-| $O(n)$ | Lineal | Búsqueda lineal |
-| $O(n \log n)$ | Lineal-logarítmico | `sort()` |
-| $O(n^2)$ | Cuadrático | Dos bucles anidados sobre `v` |
+| `O(1)` | Constante | Acceder a `v[i]` |
+| `O(log n)` | Logarítmico (muy lento) | Dividir el problema por la mitad |
+| `O(n)` | Lineal | Búsqueda lineal |
+| `O(n log n)` | Lineal-logarítmico | `sort()` |
+| `O(n²)` | Cuadrático | Dos bucles anidados sobre `v` |
 
-> **Nota:** En informática, $\log n$ significa $\log_2 n$ (cuántas veces podemos dividir `n` por la mitad hasta llegar a `1`). Para $n = 1\,000\,000$, $\log_2 n \approx 20$.
+> **Nota:** En informática, `log n` significa `log₂ n` (cuántas veces podemos dividir `n` por la mitad hasta llegar a `1`). Para `n = 1.000.000`, `log₂ n ≈ 20`.
 
 ## 10. Ordenación con `sort()`
 
@@ -212,7 +212,7 @@ sort(v.begin(), v.end());
 ```
 
 * Los `string` se ordenan alfabéticamente (orden lexicográfico) por defecto.
-* El coste garantizado de `sort()` es **$O(n \log n)$**.
+* El coste garantizado de `sort()` es **`O(n log n)`**.
 
 ### Criterio de ordenación personalizado
 
@@ -240,8 +240,8 @@ sort(v.begin(), v.end(), cmp_desc);
 * Usa `int n = v.size();` para trabajar cómodamente con el tamaño del vector.
 * Un `string` se comporta en la práctica como un `vector<char>`.
 * Pasa siempre los vectores por **referencia constante** (`const vector<T>&`) a menos que tengas que modificarlos (`vector<T>&`).
-* La búsqueda lineal funciona en cualquier vector en $O(n)$.
-* `sort(v.begin(), v.end())` ordena en $O(n \log n)$.
+* La búsqueda lineal funciona en cualquier vector en `O(n)`.
+* `sort(v.begin(), v.end())` ordena en `O(n log n)`.
 
 ## 12. Ejercicios Clase
 - [P14130 - Igual a l'últim (Igual al último)](https://jutge.org/problems/P14130_ca)

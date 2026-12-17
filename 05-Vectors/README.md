@@ -185,21 +185,21 @@ int cerca_lineal(const vector<int>& v, int x) {
 > **Important (avaluació en curtcircuit):** En `i < n and v[i] != x`, si `i == n`, la segona condició no s'avalua. Escriure `while (v[i] != x and i < n)` és un **error greu**: quan `x` no és al vector, accedeix a `v[n]` (fora de rang).
 
 * **Millor cas:** `x` és a la posició `0` → `1` comprovació.
-* **Pitjor cas:** `x` és al final o no hi és → `n` comprovacions. És un algorisme **$O(n)$**.
+* **Pitjor cas:** `x` és al final o no hi és → `n` comprovacions. És un algorisme **`O(n)`**.
 
-## 9. Cost dels algorismes (Notació $O$ gran)
+## 9. Cost dels algorismes (Notació `O` gran)
 
 La **complexitat temporal** mesura com creix el nombre de passos (comparacions, accessos) en funció de la mida de l'entrada `n`, quedant-nos amb el terme dominant i ignorant constants:
 
 | Notació | Creixement | Exemple |
 | :--- | :--- | :--- |
-| $O(1)$ | Constant | Accedir a `v[i]` |
-| $O(\log n)$ | Logarítmic (molt lent) | Dividir el problema per la meitat |
-| $O(n)$ | Lineal | Cerca lineal |
-| $O(n \log n)$ | Lineal-logarítmic | `sort()` |
-| $O(n^2)$ | Quadràtic | Dos bucles imbricats sobre `v` |
+| `O(1)` | Constant | Accedir a `v[i]` |
+| `O(log n)` | Logarítmic (molt lent) | Dividir el problema per la meitat |
+| `O(n)` | Lineal | Cerca lineal |
+| `O(n log n)` | Lineal-logarítmic | `sort()` |
+| `O(n²)` | Quadràtic | Dos bucles imbricats sobre `v` |
 
-> **Nota:** En informàtica, $\log n$ significa $\log_2 n$ (quantes vegades podem dividir `n` per la meitat fins arribar a `1`). Per a $n = 1\,000\,000$, $\log_2 n \approx 20$.
+> **Nota:** En informàtica, `log n` significa `log₂ n` (quantes vegades podem dividir `n` per la meitat fins arribar a `1`). Per a `n = 1.000.000`, `log₂ n ≈ 20`.
 
 ## 10. Ordenació amb `sort()`
 
@@ -212,7 +212,7 @@ sort(v.begin(), v.end());
 ```
 
 * Els `string` s'ordenen alfabèticament (ordre lexicogràfic) per defecte.
-* El cost garantit de `sort()` és **$O(n \log n)$**.
+* El cost garantit de `sort()` és **`O(n log n)`**.
 
 ### Criteri d'ordenació personalitzat
 
@@ -240,8 +240,8 @@ sort(v.begin(), v.end(), cmp_desc);
 * Fes servir `int n = v.size();` per treballar còmodament amb la mida del vector.
 * Un `string` es comporta a la pràctica com un `vector<char>`.
 * Passa sempre els vectors per **referència constant** (`const vector<T>&`) tret que els hagis de modificar (`vector<T>&`).
-* La cerca lineal funciona en qualsevol vector en $O(n)$.
-* `sort(v.begin(), v.end())` ordena en $O(n \log n)$.
+* La cerca lineal funciona en qualsevol vector en `O(n)`.
+* `sort(v.begin(), v.end())` ordena en `O(n log n)`.
 
 ## 12. Exercicis Classe
 - [P14130 - Igual a l'últim](https://jutge.org/problems/P14130_ca)

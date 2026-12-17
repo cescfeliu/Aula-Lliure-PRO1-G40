@@ -7,8 +7,8 @@
 Queremos ordenar un vector `v` de `n` elementos de menor a mayor. Preferimos algoritmos que trabajen **sobre el propio vector** (*in-place*) para ahorrar memoria.
 
 Existen dos grandes familias de algoritmos:
-* **Algoritmos simples — $O(n^2)$:** inserción, selección y burbuja (*bubble sort*). Fáciles de escribir, solo aptos para vectores pequeños.
-* **Algoritmos eficientes — $O(n \log n)$:** *Mergesort* (ordenación por fusión), *Quicksort* y *Heapsort*. Mucho más rápidos para `n` grande.
+* **Algoritmos simples — `O(n²)`:** inserción, selección y burbuja (*bubble sort*). Fáciles de escribir, solo aptos para vectores pequeños.
+* **Algoritmos eficientes — `O(n log n)`:** *Mergesort* (ordenación por fusión), *Quicksort* y *Heapsort*. Mucho más rápidos para `n` grande.
 
 ## 2. Ordenación por inserción (*Insertion sort*)
 
@@ -37,8 +37,8 @@ void insertion_sort(vector<int>& v) {
 
 > **Vigila el orden en la condición:** `j > 0 and v[j - 1] > x`. Gracias al cortocircuito del `and`, cuando `j == 0` no se accede a `v[-1]`.
 
-* **Mejor caso (vector ya ordenado):** $O(n)$ ($n - 1$ comparaciones).
-* **Peor caso (ordenado al revés):** $O(n^2)$ ($\frac{n(n-1)}{2}$ comparaciones).
+* **Mejor caso (vector ya ordenado):** `O(n)` (`n - 1` comparaciones).
+* **Peor caso (ordenado al revés):** `O(n²)` (`n(n - 1) / 2` comparaciones).
 * Es muy rápido en vectores **casi ordenados** (por eso `sort()` lo usa en trozos pequeños).
 
 ## 3. Ordenación por selección (*Selection sort*)
@@ -64,13 +64,13 @@ void selection_sort(vector<int>& v) {
 }
 ```
 
-* **Coste:** siempre hace $\frac{n(n-1)}{2}$ comparaciones (**$O(n^2)$** en todos los casos), pero solo $n - 1$ intercambios (`swap`).
+* **Coste:** siempre hace `n(n - 1) / 2` comparaciones (**`O(n²)`** en todos los casos), pero solo `n - 1` intercambios (`swap`).
 
-*(El algoritmo de **burbuja / bubble sort** también es $O(n^2)$ pero suele ser más lento que el de inserción.)*
+*(El algoritmo de **burbuja / bubble sort** también es `O(n²)` pero suele ser más lento que el de inserción.)*
 
 ## 4. Fusión de dos vectores ordenados (*Merge*)
 
-Dados dos vectores ordenados `u` (tamaño `n`) y `v` (tamaño `m`), podemos fusionarlos en un solo vector ordenado en **$O(n + m)$** sin volver a ordenar: mantenemos un índice `i` para `u` y un índice `j` para `v`, y vamos copiando el menor de los dos.
+Dados dos vectores ordenados `u` (tamaño `n`) y `v` (tamaño `m`), podemos fusionarlos en un solo vector ordenado en **`O(n + m)`** sin volver a ordenar: mantenemos un índice `i` para `u` y un índice `j` para `v`, y vamos copiando el menor de los dos.
 
 ```cpp
 // pre: u y v están ordenados de menor a mayor
@@ -141,14 +141,14 @@ void mergesort(vector<int>& v, int izq, int der) {
 // Llamada inicial: mergesort(v, 0, int(v.size()) - 1);
 ```
 
-* **Coste:** $\approx \log_2 n$ niveles y $O(n)$ pasos por nivel → **$O(n \log n)$ en todos los casos**.
-* **Punto débil:** necesita un vector auxiliar `aux`, por lo que usa **$O(n)$ memoria extra**.
+* **Coste:** `≈ log₂ n` niveles y `O(n)` pasos por nivel → **`O(n log n)` en todos los casos**.
+* **Punto débil:** necesita un vector auxiliar `aux`, por lo que usa **`O(n)` memoria extra**.
 
 ## 6. Búsqueda dicotómica (binaria)
 
 **Precondición:** el vector `v` debe estar **ordenado** de menor a mayor.
 
-En lugar de recorrer el vector uno a uno ($O(n)$), miramos el elemento central `mid` y descartamos la mitad donde sabemos seguro que no puede estar `x`:
+En lugar de recorrer el vector uno a uno (`O(n)`), miramos el elemento central `mid` y descartamos la mitad donde sabemos seguro que no puede estar `x`:
 
 ![Traza de Búsqueda Binaria](img/binary_search.svg)
 
@@ -187,28 +187,28 @@ int busqueda_dicotomica_rec(const vector<int>& v, int x, int izq, int der) {
 // Llamada inicial: busqueda_dicotomica_rec(v, x, 0, int(v.size()) - 1);
 ```
 
-* **Coste:** cada iteración divide la zona activa por la mitad → **$O(\log n)$**. En $10\,000\,000$ de elementos ordenados, la búsqueda lineal hace hasta $10\,000\,000$ de pasos; la dicotómica, como máximo **24**.
-* **¿Cuándo vale la pena ordenar antes de buscar?** Si haces **1 o pocas búsquedas**, la búsqueda lineal ($O(n)$) es mejor. Si haces **muchas búsquedas** ($k$ búsquedas), ordenar + $k$ búsquedas dicotómicas ($O((n + k) \log n)$) es mucho más rápido que $k$ búsquedas lineales ($O(k \cdot n)$).
+* **Coste:** cada iteración divide la zona activa por la mitad → **`O(log n)`**. En 10.000.000 de elementos ordenados, la búsqueda lineal hace hasta 10.000.000 de pasos; la dicotómica, como máximo **24**.
+* **¿Cuándo vale la pena ordenar antes de buscar?** Si haces **1 o pocas búsquedas**, la búsqueda lineal (`O(n)`) es mejor. Si haces **muchas búsquedas** (`k` búsquedas), ordenar + `k` búsquedas dicotómicas (`O((n + k) log n)`) es mucho más rápido que `k` búsquedas lineales (`O(k · n)`).
 
 ## 7. Comparativa resumen
 
 | Algoritmo | Mejor caso | Peor caso | Memoria extra | Cuándo usarlo |
 | :--- | :--- | :--- | :--- | :--- |
-| **Inserción** | $O(n)$ | $O(n^2)$ | No | Vectores pequeños o casi ordenados |
-| **Selección** | $O(n^2)$ | $O(n^2)$ | No | Vectores pequeños |
-| **Burbuja** | $O(n^2)$ | $O(n^2)$ | No | (Mejor evitarlo) |
-| **Mergesort** | $O(n \log n)$ | $O(n \log n)$ | $O(n)$ | Vectores grandes |
-| **`sort()` (C++)** | $O(n \log n)$ | $O(n \log n)$ | Poca | **Casi siempre** |
+| **Inserción** | `O(n)` | `O(n²)` | No | Vectores pequeños o casi ordenados |
+| **Selección** | `O(n²)` | `O(n²)` | No | Vectores pequeños |
+| **Burbuja** | `O(n²)` | `O(n²)` | No | (Mejor evitarlo) |
+| **Mergesort** | `O(n log n)` | `O(n log n)` | `O(n)` | Vectores grandes |
+| **`sort()` (C++)** | `O(n log n)` | `O(n log n)` | Poca | **Casi siempre** |
 
 > En 1 millón de elementos, inserción puede tardar más de un minuto, mientras que *Mergesort* o `sort()` tardan **milisegundos**.
 
 ## 8. Ideas clave
 
-* Inserción y selección son $O(n^2)$ y trabajan *in-place*; inserción destaca cuando los datos ya están casi ordenados.
-* Fusionar dos vectores ordenados cuesta solo $O(n + m)$.
-* *Mergesort* aplica recursividad (*divide y vencerás*) para garantizar $O(n \log n)$ siempre, a cambio de $O(n)$ memoria auxiliar.
+* Inserción y selección son `O(n²)` y trabajan *in-place*; inserción destaca cuando los datos ya están casi ordenados.
+* Fusionar dos vectores ordenados cuesta solo `O(n + m)`.
+* *Mergesort* aplica recursividad (*divide y vencerás*) para garantizar `O(n log n)` siempre, a cambio de `O(n)` memoria auxiliar.
 * En la práctica, usa `sort(v.begin(), v.end())`.
-* La búsqueda dicotómica solo funciona en vectores **ordenados** y tiene coste $O(\log n)$.
+* La búsqueda dicotómica solo funciona en vectores **ordenados** y tiene coste `O(log n)`.
 
 ## 9. Ejercicios Clase
 - [P29094 - Posició del màxim (Posición del máximo)](https://jutge.org/problems/P29094_ca)

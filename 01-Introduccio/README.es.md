@@ -56,7 +56,7 @@ Un **tipo de datos** define el conjunto de valores posibles y las operaciones qu
 
 | Tipo | Qué representa | Operadores / Notas | Ejemplo |
 | :--- | :--- | :--- | :--- |
-| `int` | Enteros (32 bits) | `+`, `-`, `*`, `/` (división entera), `%` (resto). Rango: $[-2^{31}, 2^{31}-1]$. | `13 / 3` → `4`, `13 % 3` → `1` |
+| `int` | Enteros (32 bits) | `+`, `-`, `*`, `/` (división entera), `%` (resto). Rango: `[-2³¹, 2³¹ - 1]`. | `13 / 3` → `4`, `13 % 3` → `1` |
 | `double` | Reales (IEEE 754) | `+`, `-`, `*`, `/` (división real). | `13.0 / 4.0` → `3.25` |
 | `bool` | Booleanos | Valores `true` / `false`. Operadores: `not`, `and`, `or`. | `(a != b) and (x > 0)` |
 | `char` | Caracteres | Codificados como enteros (ASCII). Letras y dígitos son consecutivos. | `'A'`, `'z'`, `'3'` |
