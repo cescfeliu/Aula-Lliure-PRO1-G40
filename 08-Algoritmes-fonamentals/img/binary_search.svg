@@ -1,58 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" width="720" height="265" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
-  <rect width="720" height="265" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
-  <text x="24" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1e293b">Cerca Binària — Traça cercant x = 67</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="780" height="390" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <rect width="780" height="390" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="24" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1e293b">Cerca Dicotòmica — Traça cercant x = 63</text>
 
   <!-- Legend -->
-  <rect x="360" y="20" width="14" height="14" rx="3" fill="#dbeafe" stroke="#3b82f6"/>
-  <text x="380" y="32" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Zona activa</text>
-  <rect x="470" y="20" width="14" height="14" rx="3" fill="#fed7aa" stroke="#f97316"/>
-  <text x="490" y="32" font-family="system-ui, sans-serif" font-size="12" fill="#334155">mid</text>
-  <rect x="530" y="20" width="14" height="14" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="550" y="32" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Descartat</text>
+  <rect x="420" y="20" width="14" height="14" rx="3" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="440" y="32" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Zona activa</text>
+  <rect x="530" y="20" width="14" height="14" rx="3" fill="#fed7aa" stroke="#f97316"/>
+  <text x="550" y="32" font-family="system-ui, sans-serif" font-size="12" fill="#334155">mid</text>
+  <rect x="590" y="20" width="14" height="14" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="610" y="32" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Descartat</text>
+  <rect x="685" y="20" width="14" height="14" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="705" y="32" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Trobat</text>
 
-  <!-- Step 1: esq=0, dre=8, mid=4 (44 < 67) -->
-  <text x="24" y="76" font-family="system-ui, sans-serif" font-size="12" fill="#475569">1. [0..8] mid=4: 67 &gt; 44</text>
-  <g transform="translate(215, 54)">
-    <rect x="0" y="0" width="48" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="24" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">11</text>
-    <rect x="54" y="0" width="48" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="78" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">17</text>
-    <rect x="108" y="0" width="48" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="132" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">29</text>
-    <rect x="162" y="0" width="48" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="186" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">35</text>
-    <rect x="216" y="0" width="48" height="32" rx="4" fill="#fed7aa" stroke="#f97316" stroke-width="1.8"/><text x="240" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">44</text>
-    <rect x="270" y="0" width="48" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="294" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">52</text>
-    <rect x="324" y="0" width="48" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="348" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">67</text>
-    <rect x="378" y="0" width="48" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="402" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">85</text>
-    <rect x="432" y="0" width="48" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="456" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">99</text>
+  <!-- Step 1: [0..10], mid=5 (44 < 63 -> dreta) -->
+  <text x="24" y="74" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">1. [0..10] mid=5: 63 &gt; 44</text>
+  <text x="24" y="90" font-family="system-ui, sans-serif" font-size="11" fill="#2563eb">→ meitat superior [6..10]</text>
+  <g transform="translate(215, 58)">
+    <rect x="0" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="22" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">11</text>
+    <rect x="50" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="72" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">17</text>
+    <rect x="100" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="122" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">24</text>
+    <rect x="150" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="172" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">29</text>
+    <rect x="200" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="222" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">35</text>
+    <rect x="250" y="0" width="44" height="32" rx="4" fill="#fed7aa" stroke="#f97316" stroke-width="1.8"/><text x="272" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">44</text>
+    <rect x="300" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="322" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">52</text>
+    <rect x="350" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="372" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">63</text>
+    <rect x="400" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="422" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">71</text>
+    <rect x="450" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="472" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">85</text>
+    <rect x="500" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="522" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">99</text>
   </g>
 
-  <!-- Step 2: esq=5, dre=8, mid=6 (67 == 67) -->
-  <text x="24" y="132" font-family="system-ui, sans-serif" font-size="12" fill="#475569">2. [5..8] mid=6: 67 == 67</text>
-  <g transform="translate(215, 110)">
-    <rect x="0" y="0" width="48" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="24" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">11</text>
-    <rect x="54" y="0" width="48" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="78" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">17</text>
-    <rect x="108" y="0" width="48" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="132" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">29</text>
-    <rect x="162" y="0" width="48" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="186" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">35</text>
-    <rect x="216" y="0" width="48" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="240" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">44</text>
-    <rect x="270" y="0" width="48" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="294" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">52</text>
-    <rect x="324" y="0" width="48" height="32" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="348" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">67</text>
-    <rect x="378" y="0" width="48" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="402" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">85</text>
-    <rect x="432" y="0" width="48" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="456" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">99</text>
+  <!-- Step 2: [6..10], mid=8 (71 > 63 -> esquerra) -->
+  <text x="24" y="132" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">2. [6..10] mid=8: 63 &lt; 71</text>
+  <text x="24" y="148" font-family="system-ui, sans-serif" font-size="11" fill="#ea580c">← meitat inferior [6..7]</text>
+  <g transform="translate(215, 116)">
+    <rect x="0" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="22" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">11</text>
+    <rect x="50" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="72" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">17</text>
+    <rect x="100" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="122" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">24</text>
+    <rect x="150" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="172" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">29</text>
+    <rect x="200" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="222" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">35</text>
+    <rect x="250" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="272" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">44</text>
+    <rect x="300" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="322" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">52</text>
+    <rect x="350" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="372" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">63</text>
+    <rect x="400" y="0" width="44" height="32" rx="4" fill="#fed7aa" stroke="#f97316" stroke-width="1.8"/><text x="422" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">71</text>
+    <rect x="450" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="472" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">85</text>
+    <rect x="500" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="522" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">99</text>
+  </g>
+
+  <!-- Step 3: [6..7], mid=6 (52 < 63 -> dreta) -->
+  <text x="24" y="190" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">3. [6..7] mid=6: 63 &gt; 52</text>
+  <text x="24" y="206" font-family="system-ui, sans-serif" font-size="11" fill="#2563eb">→ meitat superior [7..7]</text>
+  <g transform="translate(215, 174)">
+    <rect x="0" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="22" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">11</text>
+    <rect x="50" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="72" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">17</text>
+    <rect x="100" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="122" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">24</text>
+    <rect x="150" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="172" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">29</text>
+    <rect x="200" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="222" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">35</text>
+    <rect x="250" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="272" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">44</text>
+    <rect x="300" y="0" width="44" height="32" rx="4" fill="#fed7aa" stroke="#f97316" stroke-width="1.8"/><text x="322" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">52</text>
+    <rect x="350" y="0" width="44" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="372" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">63</text>
+    <rect x="400" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="422" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">71</text>
+    <rect x="450" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="472" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">85</text>
+    <rect x="500" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="522" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">99</text>
+  </g>
+
+  <!-- Step 4: [7..7], mid=7 (63 == 63 -> Trobat!) -->
+  <text x="24" y="248" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">4. [7..7] mid=7: 63 == 63</text>
+  <text x="24" y="264" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#16a34a">✓ Trobat a l'índex 7!</text>
+  <g transform="translate(215, 232)">
+    <rect x="0" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="22" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">11</text>
+    <rect x="50" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="72" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">17</text>
+    <rect x="100" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="122" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">24</text>
+    <rect x="150" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="172" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">29</text>
+    <rect x="200" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="222" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">35</text>
+    <rect x="250" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="272" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">44</text>
+    <rect x="300" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="322" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">52</text>
+    <rect x="350" y="0" width="44" height="32" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="372" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">63</text>
+    <rect x="400" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="422" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">71</text>
+    <rect x="450" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="472" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">85</text>
+    <rect x="500" y="0" width="44" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="522" y="21" text-anchor="middle" font-size="13" fill="#94a3b8">99</text>
   </g>
 
   <!-- Indices -->
-  <g transform="translate(215, 160)" font-size="11" fill="#64748b">
-    <text x="24" y="0" text-anchor="middle">0</text>
-    <text x="78" y="0" text-anchor="middle">1</text>
-    <text x="132" y="0" text-anchor="middle">2</text>
-    <text x="186" y="0" text-anchor="middle">3</text>
-    <text x="240" y="0" text-anchor="middle">4</text>
-    <text x="294" y="0" text-anchor="middle">5</text>
-    <text x="348" y="0" text-anchor="middle" font-weight="700" fill="#16a34a">6</text>
-    <text x="402" y="0" text-anchor="middle">7</text>
-    <text x="456" y="0" text-anchor="middle">8</text>
+  <g transform="translate(215, 282)" font-size="11" fill="#64748b">
+    <text x="22" y="0" text-anchor="middle">0</text>
+    <text x="72" y="0" text-anchor="middle">1</text>
+    <text x="122" y="0" text-anchor="middle">2</text>
+    <text x="172" y="0" text-anchor="middle">3</text>
+    <text x="222" y="0" text-anchor="middle">4</text>
+    <text x="272" y="0" text-anchor="middle">5</text>
+    <text x="322" y="0" text-anchor="middle">6</text>
+    <text x="372" y="0" text-anchor="middle" font-weight="700" fill="#16a34a">7</text>
+    <text x="422" y="0" text-anchor="middle">8</text>
+    <text x="472" y="0" text-anchor="middle">9</text>
+    <text x="522" y="0" text-anchor="middle">10</text>
   </g>
 
   <!-- Summary Box -->
-  <rect x="24" y="185" width="672" height="58" rx="8" fill="#f0fdf4" stroke="#86efac"/>
-  <text x="40" y="210" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#166534">Trobat a l'índex 6 en només 2 comparacions! (La cerca lineal n'hauria fet 7)</text>
-  <text x="40" y="230" font-family="system-ui, sans-serif" font-size="12" fill="#15803d">Cada pas redueix la zona activa a la meitat: n → n/2 → n/4 → ... → 1  (cost O(log n))</text>
+  <rect x="24" y="305" width="732" height="62" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="40" y="330" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#166534">Trobat a l'índex 7 en 4 passos (meitat superior → inferior → superior)!</text>
+  <text x="40" y="352" font-family="system-ui, sans-serif" font-size="12" fill="#15803d">Cada pas descarta la meitat de la zona activa: 11 → 5 → 2 → 1  (cost O(log n))</text>
 </svg>
