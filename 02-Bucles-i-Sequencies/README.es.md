@@ -124,3 +124,8 @@ Muchos problemas combinan un bucle exterior (un caso por cada iteración) con un
 * **Búsqueda:** detente en cuanto encuentres lo que buscas (`while (not encontrado and cin >> x)`).
 * **Ventana:** guarda el elemento anterior (o la suma/máximo hasta ahora) y actualízalo al final de cada iteración.
 * Optimiza la condición del bucle cuando puedas (ej: `d * d <= n` en lugar de `d < n` para números primos).
+
+## 7. Ejercicios Clase
+- [P55622 - Nombre de dígits (1) (Número de dígitos (1))](https://jutge.org/problems/P55622_ca)
+- [P67723 - Màxim comú divisor (Máximo común divisor)](https://jutge.org/problems/P67723_ca)
+- [P75149 - Buscant una a (Buscando una a)](https://jutge.org/problems/P75149_ca)

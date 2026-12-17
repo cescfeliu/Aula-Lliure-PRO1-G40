@@ -77,3 +77,8 @@ void divisio_entera(int a, int b, int& c, int& r) {
 * **Regla d'or:** escriu sempre les **precondicions** (`// pre:`) i **postcondicions** (`// post:`) com a comentaris abans de cada funció o acció.
 * Si necessites retornar **1 sol valor**, fes una **funció**. Si en necessites **0, 2 o més**, fes una **acció (`void`)** amb paràmetres per referència `&`.
 * En funcions booleanes, retorna directament la condició (`return a == 1;`) en lloc de fer `if (...) return true; else return false;`.
+
+## 5. Exercicis Classe
+- [P73231 - Màxim de quatre enters](https://jutge.org/problems/P73231_ca)
+- [P65437 - Intercanvi](https://jutge.org/problems/P65437_ca)
+- [P22654 - Descomposició horària (2)](https://jutge.org/problems/P22654_ca)

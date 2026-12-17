@@ -124,3 +124,8 @@ Molts problemes combinen un bucle exterior (un cas per cada iteració) amb un bu
 * **Cerca:** atura't de seguida que trobis el que busques (`while (not trobat and cin >> x)`).
 * **Finestra:** guarda l'element anterior (o la suma/màxim fins ara) i actualitza'l al final de cada iteració.
 * Optimitza la condició del bucle quan puguis (ex: `d * d <= n` en lloc de `d < n` per a nombres primers).
+
+## 7. Exercicis Classe
+- [P55622 - Nombre de dígits (1)](https://jutge.org/problems/P55622_ca)
+- [P67723 - Màxim comú divisor](https://jutge.org/problems/P67723_ca)
+- [P75149 - Buscant una a](https://jutge.org/problems/P75149_ca)

@@ -125,3 +125,8 @@ x = double(i / j);  // x = 1.0  (¡demasiado tarde!)
 * `char` usa comillas simples (`'A'`) y `string` comillas dobles (`"A"`).
 * Evita los números mágicos ASCII (`'A'`, no `65`).
 * Declara las variables dentro del bloque más pequeño posible y justo cuando las necesites.
+
+## 9. Ejercicios Clase
+- [P98960 - Majúscules i minúscules (Mayúsculas y minúsculas)](https://jutge.org/problems/P98960_ca)
+- [P37469 - Descomposició horària (1) (Descomposición horaria (1))](https://jutge.org/problems/P37469_ca)
+- [P61634 - Anys de traspàs (Años bisiestos)](https://jutge.org/problems/P61634_ca)

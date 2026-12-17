@@ -125,3 +125,8 @@ x = double(i / j);  // x = 1.0  (massa tard!)
 * `char` usa cometes simples (`'A'`) i `string` cometes dobles (`"A"`).
 * Evita els nombres màgics ASCII (`'A'`, no `65`).
 * Declara les variables dins del bloc més petit possible i just quan les necessitis.
+
+## 9. Exercicis Classe
+- [P98960 - Majúscules i minúscules](https://jutge.org/problems/P98960_ca)
+- [P37469 - Descomposició horària (1)](https://jutge.org/problems/P37469_ca)
+- [P61634 - Anys de traspàs](https://jutge.org/problems/P61634_ca)

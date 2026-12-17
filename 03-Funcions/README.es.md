@@ -77,3 +77,8 @@ void division_entera(int a, int b, int& c, int& r) {
 * **Regla de oro:** escribe siempre las **precondiciones** (`// pre:`) y **postcondiciones** (`// post:`) como comentarios antes de cada función o acción.
 * Si necesitas devolver **1 solo valor**, haz una **función**. Si necesitas **0, 2 o más**, haz una **acción (`void`)** con parámetros por referencia `&`.
 * En funciones booleanas, devuelve directamente la condición (`return a == 1;`) en lugar de hacer `if (...) return true; else return false;`.
+
+## 5. Ejercicios Clase
+- [P73231 - Màxim de quatre enters (Máximo de cuatro enteros)](https://jutge.org/problems/P73231_ca)
+- [P65437 - Intercanvi (Intercambio)](https://jutge.org/problems/P65437_ca)
+- [P22654 - Descomposició horària (2) (Descomposición horaria (2))](https://jutge.org/problems/P22654_ca)
