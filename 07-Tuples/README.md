@@ -126,9 +126,9 @@ Racional total = {0, 1};
 * `push_back()` i `pop_back()` permeten fer créixer o reduir un vector al final en $O(1)$.
 
 ## 9. Exercicis Classe
-- P46254 - Distància entre dos punts
-- X82451 - Point inside a rectangle
-- P45616 - Rellotge
-- P56358 - Sumar i restar un segon
-- P84786 - Cercles (1)
-- P90532 - Països i províncies (1)
+- [P46254 - Distància entre dos punts](https://jutge.org/problems/P46254_ca)
+- [X82451 - Point inside a rectangle](https://jutge.org/problems/X82451_en)
+- [P45616 - Rellotge](https://jutge.org/problems/P45616_ca)
+- [P56358 - Sumar i restar un segon](https://jutge.org/problems/P56358_ca)
+- [P84786 - Cercles (1)](https://jutge.org/problems/P84786_ca)
+- [P90532 - Països i províncies (1)](https://jutge.org/problems/P90532_ca)

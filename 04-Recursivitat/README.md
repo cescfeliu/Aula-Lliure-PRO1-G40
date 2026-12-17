@@ -199,7 +199,7 @@ En una funció recursiva que retorna un valor, cal entendre què retorna cada cr
 - Quan s'arriba al cas base, les crides pendents comencen a retornar els resultats.
 
 ## 9. Exercicis Classe
-- P51222 - Nombre de dígits recursiu
-- P12509 - Factorial recursiu
-- P35537 - Nombres creixents
-- P26041 - Girant una llista de paraules (1)
+- [P51222 - Nombre de dígits recursiu](https://jutge.org/problems/P51222_ca)
+- [P12509 - Factorial recursiu](https://jutge.org/problems/P12509_ca)
+- [P35537 - Nombres creixents](https://jutge.org/problems/P35537_ca)
+- [P26041 - Girant una llista de paraules (1)](https://jutge.org/problems/P26041_ca)

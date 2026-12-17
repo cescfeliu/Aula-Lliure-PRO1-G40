@@ -202,8 +202,8 @@ int main() {
 * Fes servir **disseny descendent (Top-Down)**: escriu primer el `main()` i delega cada subtasca en una funció.
 
 ## 9. Exercicis Classe
-- P28318 - Files i columnes
-- P27498 - Matriu transposta
-- P42596 - Control C401B
-- P88905 - Productes de matrius qualssevol
-- X17276 - Diagonals creixents
+- [P28318 - Files i columnes](https://jutge.org/problems/P28318_ca)
+- [P27498 - Matriu transposta](https://jutge.org/problems/P27498_ca)
+- [P42596 - Control C401B](https://jutge.org/problems/P42596_ca)
+- [P88905 - Productes de matrius qualssevol](https://jutge.org/problems/P88905_ca)
+- [X17276 - Diagonals creixents](https://jutge.org/problems/X17276_ca)

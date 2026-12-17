@@ -199,7 +199,7 @@ En una función recursiva que devuelve un valor, hay que entender qué devuelve 
 - Cuando se llega al caso base, las llamadas pendientes empiezan a devolver los resultados.
 
 ## 9. Ejercicios Clase
-- P51222 - Nombre de dígits recursiu (Número de dígitos recursivo)
-- P12509 - Factorial recursiu (Factorial recursivo)
-- P35537 - Nombres creixents (Números crecientes)
-- P26041 - Girant una llista de paraules (1) (Invirtiendo una lista de palabras (1))
+- [P51222 - Nombre de dígits recursiu (Número de dígitos recursivo)](https://jutge.org/problems/P51222_ca)
+- [P12509 - Factorial recursiu (Factorial recursivo)](https://jutge.org/problems/P12509_ca)
+- [P35537 - Nombres creixents (Números crecientes)](https://jutge.org/problems/P35537_ca)
+- [P26041 - Girant una llista de paraules (1) (Invirtiendo una lista de palabras (1))](https://jutge.org/problems/P26041_ca)

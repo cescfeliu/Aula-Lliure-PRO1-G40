@@ -244,9 +244,9 @@ sort(v.begin(), v.end(), cmp_desc);
 * `sort(v.begin(), v.end())` ordena en $O(n \log n)$.
 
 ## 12. Ejercicios Clase
-- P14130 - Igual a l'últim (Igual al último)
-- P67268 - Inversió de seqüències (Inversión de secuencias)
-- P50497 - És un palíndrom? (¿Es un palíndromo?)
-- P63414 - Comptant freqüències (Contando frecuencias)
-- X41120 - Vector muntanyós (Vector montañoso)
-- P12675 - Elements comuns (Elementos comunes)
+- [P14130 - Igual a l'últim (Igual al último)](https://jutge.org/problems/P14130_ca)
+- [P67268 - Inversió de seqüències (Inversión de secuencias)](https://jutge.org/problems/P67268_ca)
+- [P50497 - És un palíndrom? (¿Es un palíndromo?)](https://jutge.org/problems/P50497_ca)
+- [P63414 - Comptant freqüències (Contando frecuencias)](https://jutge.org/problems/P63414_ca)
+- [X41120 - Vector muntanyós (Vector montañoso)](https://jutge.org/problems/X41120_ca)
+- [P12675 - Elements comuns (Elementos comunes)](https://jutge.org/problems/P12675_ca)

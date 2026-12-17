@@ -211,8 +211,8 @@ int busqueda_dicotomica_rec(const vector<int>& v, int x, int izq, int der) {
 * La búsqueda dicotómica solo funciona en vectores **ordenados** y tiene coste $O(\log n)$.
 
 ## 9. Ejercicios Clase
-- P29094 - Posició del màxim (Posición del máximo)
-- P98179 - Inserció en taula ordenada (Inserción en tabla ordenada)
-- P41412 - Ordenació per inserció (Ordenación por inserción)
-- P81966 - Cerca dicotòmica (Búsqueda dicotómica)
-- P70093 - Fusió de taules (Fusión de tablas)
+- [P29094 - Posició del màxim (Posición del máximo)](https://jutge.org/problems/P29094_ca)
+- [P98179 - Inserció en taula ordenada (Inserción en tabla ordenada)](https://jutge.org/problems/P98179_ca)
+- [P41412 - Ordenació per inserció (Ordenación por inserción)](https://jutge.org/problems/P41412_ca)
+- [P81966 - Cerca dicotòmica (Búsqueda dicotómica)](https://jutge.org/problems/P81966_ca)
+- [P70093 - Fusió de taules (Fusión de tablas)](https://jutge.org/problems/P70093_ca)
