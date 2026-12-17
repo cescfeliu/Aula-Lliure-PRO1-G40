@@ -1,6 +1,6 @@
 🌐 [Català](README.md) | **Castellano**
 
-# Algoritmos de ordenación
+# Algoritmos fundamentales
 
 ## 1. El problema de ordenar (*In-place*)
 
@@ -18,18 +18,19 @@ Existen dos grandes familias de algoritmos:
 
 ```cpp
 // pre: ---
-// post: v queda ordenado de menor a mayor
+// post: v queda ordenado de menor a mayor (in-place)
 void insertion_sort(vector<int>& v) {
     int n = v.size();
-    // Inv: v[0..i-1] está ordenado
+    // Inv: el subvector v[0..i-1] ya está ordenado
     for (int i = 1; i < n; ++i) {
-        int x = v[i];
-        int j = i;
+        int x = v[i];                   // guardamos el elemento que queremos insertar
+        int j = i;                      // posición candidata donde colocaremos x
+        // Desplazamos hacia la derecha todos los elementos mayores que x
         while (j > 0 and v[j - 1] > x) {
-            v[j] = v[j - 1];
+            v[j] = v[j - 1];            // movemos el elemento una posición a la derecha
             --j;
         }
-        v[j] = x;
+        v[j] = x;                       // insertamos x en el hueco abierto
     }
 }
 ```
@@ -48,14 +49,16 @@ void insertion_sort(vector<int>& v) {
 
 ```cpp
 // pre: ---
-// post: v queda ordenado de menor a mayor
+// post: v queda ordenado de menor a mayor (in-place)
 void selection_sort(vector<int>& v) {
     int n = v.size();
     // Inv: v[0..i-1] está ordenado y contiene los i valores más pequeños de v
     for (int i = 0; i < n - 1; ++i) {
-        int pos_min = i;
+        int pos_min = i;                // suponemos que el mínimo está en la posición i
+        // Buscamos el índice del valor más pequeño en la parte no ordenada v[i+1..n-1]
         for (int j = i + 1; j < n; ++j)
             if (v[j] < v[pos_min]) pos_min = j;
+        // Colocamos el mínimo encontrado en su posición definitiva i
         swap(v[i], v[pos_min]);
     }
 }
@@ -70,15 +73,23 @@ void selection_sort(vector<int>& v) {
 Dados dos vectores ordenados `u` (tamaño `n`) y `v` (tamaño `m`), podemos fusionarlos en un solo vector ordenado en **$O(n + m)$** sin volver a ordenar: mantenemos un índice `i` para `u` y un índice `j` para `v`, y vamos copiando el menor de los dos.
 
 ```cpp
+// pre: u y v están ordenados de menor a mayor
+// post: devuelve un vector ordenado con todos los elementos de u y v en O(n + m)
 vector<int> merge_vectors(const vector<int>& u, const vector<int>& v) {
     int n = u.size(), m = v.size();
     vector<int> res(n + m);
-    int i = 0, j = 0, k = 0;
+    int i = 0;                          // índice del siguiente elemento de u
+    int j = 0;                          // índice del siguiente elemento de v
+    int k = 0;                          // primera posición libre en res
+
+    // Mientras queden elementos en ambos vectores, cogemos siempre el menor
     while (i < n and j < m) {
         if (u[i] <= v[j]) { res[k] = u[i]; ++i; }
         else { res[k] = v[j]; ++j; }
         ++k;
     }
+    // Copiamos los elementos sobrantes del vector que aún no se haya terminado
+    // (solo se ejecutará uno de estos dos bucles)
     while (i < n) { res[k] = u[i]; ++i; ++k; }
     while (j < m) { res[k] = v[j]; ++j; ++k; }
     return res;
@@ -94,25 +105,37 @@ vector<int> merge_vectors(const vector<int>& u, const vector<int>& v) {
 ![Traza de Mergesort](img/mergesort.svg)
 
 ```cpp
+// pre: v[izq..mid] y v[mid+1..der] están ordenados de menor a mayor
+// post: v[izq..der] queda ordenado (el resto del vector no cambia)
 void merge(vector<int>& v, int izq, int mid, int der) {
-    vector<int> aux(der - izq + 1);
-    int i = izq, j = mid + 1, k = 0;
+    vector<int> aux(der - izq + 1);     // vector auxiliar para construir la fusión
+    int i = izq;                        // recorre la mitad izquierda v[izq..mid]
+    int j = mid + 1;                    // recorre la mitad derecha v[mid+1..der]
+    int k = 0;                          // primera posición libre de aux
+
+    // Fusionamos las dos mitades cogiendo siempre el elemento más pequeño
     while (i <= mid and j <= der) {
         if (v[i] <= v[j]) { aux[k] = v[i]; ++i; }
         else { aux[k] = v[j]; ++j; }
         ++k;
     }
+    // Copiamos los elementos que hayan quedado pendientes en alguna de las dos mitades
     while (i <= mid) { aux[k] = v[i]; ++i; ++k; }
     while (j <= der) { aux[k] = v[j]; ++j; ++k; }
+
+    // Volvemos a copiar el resultado ordenado de aux hacia v[izq..der]
     for (int p = 0; p < int(aux.size()); ++p) v[izq + p] = aux[p];
 }
 
+// pre: 0 <= izq, der < v.size() (o izq > der si está vacío)
+// post: ordena el subvector v[izq..der] de menor a mayor
 void mergesort(vector<int>& v, int izq, int der) {
+    // Caso base implícito: si izq >= der (0 o 1 elemento), ya está ordenado
     if (izq < der) {
-        int mid = (izq + der) / 2;
-        mergesort(v, izq, mid);
-        mergesort(v, mid + 1, der);
-        merge(v, izq, mid, der);
+        int mid = (izq + der) / 2;      // dividimos el tramo por la mitad
+        mergesort(v, izq, mid);         // ordenamos recursivamente la mitad izquierda
+        mergesort(v, mid + 1, der);     // ordenamos recursivamente la mitad derecha
+        merge(v, izq, mid, der);        // fusionamos las dos mitades ya ordenadas
     }
 }
 // Llamada inicial: mergesort(v, 0, int(v.size()) - 1);
@@ -135,14 +158,15 @@ En lugar de recorrer el vector uno a uno ($O(n)$), miramos el elemento central `
 // pre: v está ordenado de menor a mayor
 // post: devuelve i tal que v[i] == x, o -1 si x no está en v
 int busqueda_dicotomica(const vector<int>& v, int x) {
-    int izq = 0;
-    int der = int(v.size()) - 1;
-    // Inv: si x está en v, está en v[izq..der]
+    int izq = 0;                        // límite izquierdo de la zona activa
+    int der = int(v.size()) - 1;        // límite derecho de la zona activa
+    // Inv: si x está en v, debe estar dentro de v[izq..der]
     while (izq < der) {
-        int mid = (izq + der) / 2;
-        if (x > v[mid]) izq = mid + 1;  // descartamos v[izq..mid]
-        else der = mid;                 // descartamos v[mid+1..der]
+        int mid = (izq + der) / 2;      // posición central de la zona activa
+        if (x > v[mid]) izq = mid + 1;  // x es mayor -> descartamos v[izq..mid]
+        else der = mid;                 // x <= v[mid] -> descartamos v[mid+1..der]
     }
+    // Al salir del bucle, solo queda un único candidato: v[izq] (si v no estaba vacío)
     if (izq == der and v[izq] == x) return izq;
     else return -1;
 }
@@ -154,11 +178,11 @@ int busqueda_dicotomica(const vector<int>& v, int x) {
 // pre: v está ordenado de menor a mayor
 // post: devuelve i en [izq..der] tal que v[i] == x, o -1 si no está
 int busqueda_dicotomica_rec(const vector<int>& v, int x, int izq, int der) {
-    if (izq > der) return -1;
-    int mid = (izq + der) / 2;
-    if (x > v[mid]) return busqueda_dicotomica_rec(v, x, mid + 1, der);
-    else if (x < v[mid]) return busqueda_dicotomica_rec(v, x, izq, mid - 1);
-    else return mid;
+    if (izq > der) return -1;                                       // caso base: zona vacía (no encontrado)
+    int mid = (izq + der) / 2;                                      // posición central
+    if (x > v[mid]) return busqueda_dicotomica_rec(v, x, mid + 1, der); // buscamos en la mitad derecha
+    else if (x < v[mid]) return busqueda_dicotomica_rec(v, x, izq, mid - 1); // buscamos en la mitad izquierda
+    else return mid;                                                // caso base: ¡encontrado! (v[mid] == x)
 }
 // Llamada inicial: busqueda_dicotomica_rec(v, x, 0, int(v.size()) - 1);
 ```
