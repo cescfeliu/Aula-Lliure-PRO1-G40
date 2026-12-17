@@ -21,10 +21,10 @@ Material de apoyo, apuntes resumidos y ejercicios resueltos para las sesiones de
 | [02-Bucles-i-Sequencies](02-Bucles-i-Sequencies/README.es.md) | Bucles `while`/`for`, recorrido, búsqueda y ventanas |
 | [03-Funcions](03-Funcions/README.es.md) | Funciones, acciones (`void`) y paso por valor vs. referencia |
 | [04-Recursivitat](04-Recursivitat/README.es.md) | Caso base, caso recursivo, pila de llamadas y ejercicios |
-| [05-Vectors](05-Vectors/README.es.md) | Vectores, `string`, búsqueda lineal/binaria, coste ($O$) y `sort()` |
+| [05-Vectors](05-Vectors/README.es.md) | Vectores, `string`, búsqueda lineal, coste ($O$) y `sort()` |
 | [06-Matrius](06-Matrius/README.es.md) | `typedef`, recorridos, diseño *Top-Down* y producto de matrices |
 | [07-Tuples](07-Tuples/README.es.md) | `struct`, composición, ordenación de tuplas y `push_back()` / `pop_back()` |
-| [08-Algoritmes-fonamentals](08-Algoritmes-fonamentals/README.es.md) | Inserción, selección, fusión de vectores y *Mergesort* ($O(n \log n)$) |
+| [08-Algoritmes-fonamentals](08-Algoritmes-fonamentals/README.es.md) | Búsqueda dicotómica ($O(\log n)$), inserción, selección, fusión y *Mergesort* |
 
 ---
 

@@ -194,52 +194,14 @@ La **complexitat temporal** mesura com creix el nombre de passos (comparacions, 
 | Notació | Creixement | Exemple |
 | :--- | :--- | :--- |
 | $O(1)$ | Constant | Accedir a `v[i]` |
-| $O(\log n)$ | Logarítmic (molt lent) | Cerca binària |
+| $O(\log n)$ | Logarítmic (molt lent) | Dividir el problema per la meitat |
 | $O(n)$ | Lineal | Cerca lineal |
 | $O(n \log n)$ | Lineal-logarítmic | `sort()` |
 | $O(n^2)$ | Quadràtic | Dos bucles imbricats sobre `v` |
 
 > **Nota:** En informàtica, $\log n$ significa $\log_2 n$ (quantes vegades podem dividir `n` per la meitat fins arribar a `1`). Per a $n = 1\,000\,000$, $\log_2 n \approx 20$.
 
-## 10. Cerca binària (dicotòmica)
-
-**Precondició:** el vector `v` ha d'estar **ordenat** de petit a gran.
-
-En lloc d'anar d'un en un, mirem l'element del mig `mid` i descartem la meitat on sabem segur que no pot ser `x`:
-
-```cpp
-// pre: v està ordenat de petit a gran
-// post: retorna i tal que v[i] == x, o -1 si x no és a v
-int cerca_binaria(const vector<int>& v, int x) {
-    int esq = 0;
-    int dre = int(v.size()) - 1;
-    // Inv: si x és a v, és dins de v[esq..dre]
-    while (esq < dre) {
-        int mid = (esq + dre) / 2;
-        if (x > v[mid]) esq = mid + 1;  // descartem v[esq..mid]
-        else dre = mid;                 // descartem v[mid+1..dre]
-    }
-    if (esq == dre and v[esq] == x) return esq;
-    else return -1;
-}
-```
-
-També es pot escriure de manera **recursiva** passant `esq` i `dre` com a paràmetres:
-
-```cpp
-int cerca_binaria_rec(const vector<int>& v, int x, int esq, int dre) {
-    if (esq > dre) return -1;
-    int mid = (esq + dre) / 2;
-    if (x > v[mid]) return cerca_binaria_rec(v, x, mid + 1, dre);
-    else if (x < v[mid]) return cerca_binaria_rec(v, x, esq, mid - 1);
-    else return mid;
-}
-```
-
-* Cada iteració divideix la zona activa per la meitat: el cost és **$O(\log n)$**.
-* En $10\,000\,000$ d'elements ordenats, la cerca lineal fa fins a $10\,000\,000$ de passos; la cerca binària, com a màxim **24**.
-
-## 11. Ordenació amb `sort()`
+## 10. Ordenació amb `sort()`
 
 Per ordenar un vector de petit a gran cal incloure `<algorithm>` i cridar:
 
@@ -272,23 +234,16 @@ bool cmp_len(const string& s1, const string& s2) {
 sort(v.begin(), v.end(), cmp_desc);
 ```
 
-### Quan val la pena ordenar?
-
-* **No** ordenis per trobar el mínim (es fa en $O(n)$) ni per fer **1 o poques cerques** ($O(n \log n)$ és més car que $O(n)$).
-* **Sí** val la pena ordenar quan has de fer **moltes cerques** ($k$ cerques):
-  * $k$ cerques lineals: $\approx k \cdot n$
-  * Ordenar + $k$ cerques binàries: $\approx n \log n + k \log n$
-
-## 12. Idees clau
+## 11. Idees clau
 
 * Un vector guarda dades homogènies amb accés directe per índex (`0` fins a `n - 1`).
 * Fes servir `int n = v.size();` per treballar còmodament amb la mida del vector.
 * Un `string` es comporta a la pràctica com un `vector<char>`.
 * Passa sempre els vectors per **referència constant** (`const vector<T>&`) tret que els hagis de modificar (`vector<T>&`).
-* La cerca lineal funciona en qualsevol vector en $O(n)$; la cerca binària necessita el vector ordenat i costa $O(\log n)$.
-* `sort(v.begin(), v.end())` ordena en $O(n \log n)$: ordena una vegada i cerca moltes vegades.
+* La cerca lineal funciona en qualsevol vector en $O(n)$.
+* `sort(v.begin(), v.end())` ordena en $O(n \log n)$.
 
-## 13. Exercicis Classe
+## 12. Exercicis Classe
 - P14130 - Igual a l'últim
 - P67268 - Inversió de seqüències
 - P50497 - És un palíndrom?

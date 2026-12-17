@@ -14,6 +14,8 @@ Existen dos grandes familias de algoritmos:
 
 **Idea:** Si `v[0..i-1]` ya está ordenado, insertamos `v[i]` en su sitio desplazando hacia la derecha los elementos mayores:
 
+![Traza de Insertion Sort](img/insertion_sort.svg)
+
 ```cpp
 // pre: ---
 // post: v queda ordenado de menor a mayor
@@ -41,6 +43,8 @@ void insertion_sort(vector<int>& v) {
 ## 3. Ordenación por selección (*Selection sort*)
 
 **Idea:** En el paso `i`, buscamos la posición `pos_min` del mínimo dentro de `v[i..n-1]` y lo intercambiamos con `v[i]`:
+
+![Traza de Selection Sort](img/selection_sort.svg)
 
 ```cpp
 // pre: ---
@@ -87,6 +91,8 @@ vector<int> merge_vectors(const vector<int>& u, const vector<int>& v) {
 1. **Caso base:** un trozo de tamaño 0 o 1 (`izq >= der`) ya está ordenado.
 2. **Caso recursivo:** ordena la mitad izquierda, ordena la mitad derecha y **fusiona** ambas mitades con `merge`.
 
+![Traza de Mergesort](img/mergesort.svg)
+
 ```cpp
 void merge(vector<int>& v, int izq, int mid, int der) {
     vector<int> aux(der - izq + 1);
@@ -115,7 +121,52 @@ void mergesort(vector<int>& v, int izq, int der) {
 * **Coste:** $\approx \log_2 n$ niveles y $O(n)$ pasos por nivel → **$O(n \log n)$ en todos los casos**.
 * **Punto débil:** necesita un vector auxiliar `aux`, por lo que usa **$O(n)$ memoria extra**.
 
-## 6. Comparativa resumen
+## 6. Búsqueda dicotómica (binaria)
+
+**Precondición:** el vector `v` debe estar **ordenado** de menor a mayor.
+
+En lugar de recorrer el vector uno a uno ($O(n)$), miramos el elemento central `mid` y descartamos la mitad donde sabemos seguro que no puede estar `x`:
+
+![Traza de Búsqueda Binaria](img/binary_search.svg)
+
+### Versión iterativa
+
+```cpp
+// pre: v está ordenado de menor a mayor
+// post: devuelve i tal que v[i] == x, o -1 si x no está en v
+int busqueda_dicotomica(const vector<int>& v, int x) {
+    int izq = 0;
+    int der = int(v.size()) - 1;
+    // Inv: si x está en v, está en v[izq..der]
+    while (izq < der) {
+        int mid = (izq + der) / 2;
+        if (x > v[mid]) izq = mid + 1;  // descartamos v[izq..mid]
+        else der = mid;                 // descartamos v[mid+1..der]
+    }
+    if (izq == der and v[izq] == x) return izq;
+    else return -1;
+}
+```
+
+### Versión recursiva
+
+```cpp
+// pre: v está ordenado de menor a mayor
+// post: devuelve i en [izq..der] tal que v[i] == x, o -1 si no está
+int busqueda_dicotomica_rec(const vector<int>& v, int x, int izq, int der) {
+    if (izq > der) return -1;
+    int mid = (izq + der) / 2;
+    if (x > v[mid]) return busqueda_dicotomica_rec(v, x, mid + 1, der);
+    else if (x < v[mid]) return busqueda_dicotomica_rec(v, x, izq, mid - 1);
+    else return mid;
+}
+// Llamada inicial: busqueda_dicotomica_rec(v, x, 0, int(v.size()) - 1);
+```
+
+* **Coste:** cada iteración divide la zona activa por la mitad → **$O(\log n)$**. En $10\,000\,000$ de elementos ordenados, la búsqueda lineal hace hasta $10\,000\,000$ de pasos; la dicotómica, como máximo **24**.
+* **¿Cuándo vale la pena ordenar antes de buscar?** Si haces **1 o pocas búsquedas**, la búsqueda lineal ($O(n)$) es mejor. Si haces **muchas búsquedas** ($k$ búsquedas), ordenar + $k$ búsquedas dicotómicas ($O((n + k) \log n)$) es mucho más rápido que $k$ búsquedas lineales ($O(k \cdot n)$).
+
+## 7. Comparativa resumen
 
 | Algoritmo | Mejor caso | Peor caso | Memoria extra | Cuándo usarlo |
 | :--- | :--- | :--- | :--- | :--- |
@@ -127,9 +178,17 @@ void mergesort(vector<int>& v, int izq, int der) {
 
 > En 1 millón de elementos, inserción puede tardar más de un minuto, mientras que *Mergesort* o `sort()` tardan **milisegundos**.
 
-## 7. Ideas clave
+## 8. Ideas clave
 
 * Inserción y selección son $O(n^2)$ y trabajan *in-place*; inserción destaca cuando los datos ya están casi ordenados.
 * Fusionar dos vectores ordenados cuesta solo $O(n + m)$.
 * *Mergesort* aplica recursividad (*divide y vencerás*) para garantizar $O(n \log n)$ siempre, a cambio de $O(n)$ memoria auxiliar.
 * En la práctica, usa `sort(v.begin(), v.end())`.
+* La búsqueda dicotómica solo funciona en vectores **ordenados** y tiene coste $O(\log n)$.
+
+## 9. Ejercicios Clase
+- P29094 - Posició del màxim (Posición del máximo)
+- P98179 - Inserció en taula ordenada (Inserción en tabla ordenada)
+- P41412 - Ordenació per inserció (Ordenación por inserción)
+- P81966 - Cerca dicotòmica (Búsqueda dicotómica)
+- P70093 - Fusió de taules (Fusión de tablas)

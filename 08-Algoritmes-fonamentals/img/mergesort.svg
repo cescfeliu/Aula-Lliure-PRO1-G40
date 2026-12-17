@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" width="700" height="280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <rect width="700" height="280" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="24" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1e293b">Mergesort — Fusió nivell per nivell (O(n log n))</text>
+
+  <!-- Level 0: size 1 -->
+  <text x="24" y="80" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#64748b">Mida 1</text>
+  <g transform="translate(120, 58)">
+    <rect x="0" y="0" width="50" height="32" rx="4" fill="#f8fafc" stroke="#94a3b8"/><text x="25" y="21" text-anchor="middle" font-size="14" fill="#334155">43</text>
+    <rect x="58" y="0" width="50" height="32" rx="4" fill="#f8fafc" stroke="#94a3b8"/><text x="83" y="21" text-anchor="middle" font-size="14" fill="#334155">27</text>
+
+    <rect x="132" y="0" width="50" height="32" rx="4" fill="#f8fafc" stroke="#94a3b8"/><text x="157" y="21" text-anchor="middle" font-size="14" fill="#334155">98</text>
+    <rect x="190" y="0" width="50" height="32" rx="4" fill="#f8fafc" stroke="#94a3b8"/><text x="215" y="21" text-anchor="middle" font-size="14" fill="#334155">26</text>
+
+    <rect x="274" y="0" width="50" height="32" rx="4" fill="#f8fafc" stroke="#94a3b8"/><text x="299" y="21" text-anchor="middle" font-size="14" fill="#334155">45</text>
+    <rect x="332" y="0" width="50" height="32" rx="4" fill="#f8fafc" stroke="#94a3b8"/><text x="357" y="21" text-anchor="middle" font-size="14" fill="#334155">36</text>
+
+    <rect x="406" y="0" width="50" height="32" rx="4" fill="#f8fafc" stroke="#94a3b8"/><text x="431" y="21" text-anchor="middle" font-size="14" fill="#334155">86</text>
+    <rect x="464" y="0" width="50" height="32" rx="4" fill="#f8fafc" stroke="#94a3b8"/><text x="489" y="21" text-anchor="middle" font-size="14" fill="#334155">35</text>
+  </g>
+
+  <!-- Level 1: merge pairs -->
+  <text x="24" y="136" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#2563eb">Merge (2)</text>
+  <g transform="translate(120, 114)">
+    <rect x="0" y="0" width="108" height="32" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="54" y="21" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">27  43</text>
+
+    <rect x="132" y="0" width="108" height="32" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="186" y="21" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">26  98</text>
+
+    <rect x="274" y="0" width="108" height="32" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="328" y="21" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">36  45</text>
+
+    <rect x="406" y="0" width="108" height="32" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="460" y="21" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">35  86</text>
+  </g>
+
+  <!-- Level 2: merge quads -->
+  <text x="24" y="192" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#ea580c">Merge (4)</text>
+  <g transform="translate(120, 170)">
+    <rect x="0" y="0" width="240" height="32" rx="5" fill="#fed7aa" stroke="#f97316" stroke-width="1.5"/>
+    <text x="120" y="21" text-anchor="middle" font-size="14" font-weight="600" fill="#9a3412">26   27   43   98</text>
+
+    <rect x="274" y="0" width="240" height="32" rx="5" fill="#fed7aa" stroke="#f97316" stroke-width="1.5"/>
+    <text x="394" y="21" text-anchor="middle" font-size="14" font-weight="600" fill="#9a3412">35   36   45   86</text>
+  </g>
+
+  <!-- Level 3: final merge -->
+  <text x="24" y="248" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#16a34a">Merge (8)</text>
+  <g transform="translate(120, 226)">
+    <rect x="0" y="0" width="514" height="34" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="257" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">26    27    35    36    43    45    86    98</text>
+  </g>
+
+  <!-- Right side note -->
+  <text x="648" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">O(n)</text>
+  <text x="648" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">O(n)</text>
+  <text x="648" y="247" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">O(n)</text>
+</svg>

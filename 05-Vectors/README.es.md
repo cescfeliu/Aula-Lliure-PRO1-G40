@@ -194,52 +194,14 @@ La **complejidad temporal** mide cómo crece el número de pasos (comparaciones,
 | Notación | Crecimiento | Ejemplo |
 | :--- | :--- | :--- |
 | $O(1)$ | Constante | Acceder a `v[i]` |
-| $O(\log n)$ | Logarítmico (muy lento) | Búsqueda binaria |
+| $O(\log n)$ | Logarítmico (muy lento) | Dividir el problema por la mitad |
 | $O(n)$ | Lineal | Búsqueda lineal |
 | $O(n \log n)$ | Lineal-logarítmico | `sort()` |
 | $O(n^2)$ | Cuadrático | Dos bucles anidados sobre `v` |
 
 > **Nota:** En informática, $\log n$ significa $\log_2 n$ (cuántas veces podemos dividir `n` por la mitad hasta llegar a `1`). Para $n = 1\,000\,000$, $\log_2 n \approx 20$.
 
-## 10. Búsqueda binaria (dicotómica)
-
-**Precondición:** el vector `v` debe estar **ordenado** de menor a mayor.
-
-En lugar de ir uno a uno, miramos el elemento central `mid` y descartamos la mitad donde sabemos seguro que no puede estar `x`:
-
-```cpp
-// pre: v está ordenado de menor a mayor
-// post: devuelve i tal que v[i] == x, o -1 si x no está en v
-int busqueda_binaria(const vector<int>& v, int x) {
-    int izq = 0;
-    int der = int(v.size()) - 1;
-    // Inv: si x está en v, está en v[izq..der]
-    while (izq < der) {
-        int mid = (izq + der) / 2;
-        if (x > v[mid]) izq = mid + 1;  // descartamos v[izq..mid]
-        else der = mid;                 // descartamos v[mid+1..der]
-    }
-    if (izq == der and v[izq] == x) return izq;
-    else return -1;
-}
-```
-
-También se puede escribir de forma **recursiva** pasando `izq` y `der` como parámetros:
-
-```cpp
-int busqueda_binaria_rec(const vector<int>& v, int x, int izq, int der) {
-    if (izq > der) return -1;
-    int mid = (izq + der) / 2;
-    if (x > v[mid]) return busqueda_binaria_rec(v, x, mid + 1, der);
-    else if (x < v[mid]) return busqueda_binaria_rec(v, x, izq, mid - 1);
-    else return mid;
-}
-```
-
-* Cada iteración divide la zona activa por la mitad: el coste es **$O(\log n)$**.
-* En $10\,000\,000$ de elementos ordenados, la búsqueda lineal hace hasta $10\,000\,000$ de pasos; la búsqueda binaria, como máximo **24**.
-
-## 11. Ordenación con `sort()`
+## 10. Ordenación con `sort()`
 
 Para ordenar un vector de menor a mayor hay que incluir `<algorithm>` y llamar a:
 
@@ -272,23 +234,16 @@ bool cmp_len(const string& s1, const string& s2) {
 sort(v.begin(), v.end(), cmp_desc);
 ```
 
-### ¿Cuándo vale la pena ordenar?
-
-* **No** ordenes para encontrar el mínimo (se hace en $O(n)$) ni para hacer **1 o pocas búsquedas** ($O(n \log n)$ es más caro que $O(n)$).
-* **Sí** vale la pena ordenar cuando tienes que hacer **muchas búsquedas** ($k$ búsquedas):
-  * $k$ búsquedas lineales: $\approx k \cdot n$
-  * Ordenar + $k$ búsquedas binarias: $\approx n \log n + k \log n$
-
-## 12. Ideas clave
+## 11. Ideas clave
 
 * Un vector guarda datos homogéneos con acceso directo por índice (`0` hasta `n - 1`).
 * Usa `int n = v.size();` para trabajar cómodamente con el tamaño del vector.
 * Un `string` se comporta en la práctica como un `vector<char>`.
 * Pasa siempre los vectores por **referencia constante** (`const vector<T>&`) a menos que tengas que modificarlos (`vector<T>&`).
-* La búsqueda lineal funciona en cualquier vector en $O(n)$; la búsqueda binaria necesita el vector ordenado y cuesta $O(\log n)$.
-* `sort(v.begin(), v.end())` ordena en $O(n \log n)$: ordena una vez y busca muchas veces.
+* La búsqueda lineal funciona en cualquier vector en $O(n)$.
+* `sort(v.begin(), v.end())` ordena en $O(n \log n)$.
 
-## 13. Ejercicios Clase
+## 12. Ejercicios Clase
 - P14130 - Igual a l'últim (Igual al último)
 - P67268 - Inversió de seqüències (Inversión de secuencias)
 - P50497 - És un palíndrom? (¿Es un palíndromo?)
