@@ -7,14 +7,15 @@ using namespace std;
 
 // pre: v no és buit i v[0..v.size()-2] ja està ordenat de petit a gran
 // post: deixa tot el vector v ordenat inserint l'últim element al seu lloc
+
 void insereix(vector<double>& v) {
-    int i = int(v.size()) - 1;
-    // IMPORTANT: posem i > 0 primer! Per avaluació en curtcircuit,
-    // quan i == 0 no s'accedeix a v[-1].
-    while (i > 0 && v[i] < v[i - 1]) {
-        swap(v[i], v[i - 1]);
-        i--;
+    int j = v.size() - 1;
+    double x = v[j];
+    while (j > 0 and v[j-1] > x) {
+        v[j] = v[j - 1];
+        --j;
     }
+    v[j] = x;
 }
 
 int main() {
