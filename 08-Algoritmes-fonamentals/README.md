@@ -72,6 +72,8 @@ void selection_sort(vector<int>& v) {
 
 Donats dos vectors ordenats `u` (mida `n`) i `v` (mida `m`), podem fusionar-los en un sol vector ordenat en **`O(n + m)`** sense tornar a ordenar: mantenim un índex `i` per `u` i un índex `j` per `v`, i anem copiant el més petit dels dos.
 
+![Traça de Merge](img/merge.svg)
+
 ```cpp
 // pre: u i v estan ordenats de petit a gran
 // post: retorna un vector ordenat amb tots els elements de u i v en O(n + m)

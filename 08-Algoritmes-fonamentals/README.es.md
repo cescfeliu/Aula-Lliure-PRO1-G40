@@ -72,6 +72,8 @@ void selection_sort(vector<int>& v) {
 
 Dados dos vectores ordenados `u` (tamaño `n`) y `v` (tamaño `m`), podemos fusionarlos en un solo vector ordenado en **`O(n + m)`** sin volver a ordenar: mantenemos un índice `i` para `u` y un índice `j` para `v`, y vamos copiando el menor de los dos.
 
+![Traza de Merge](img/merge.svg)
+
 ```cpp
 // pre: u y v están ordenados de menor a mayor
 // post: devuelve un vector ordenado con todos los elementos de u y v en O(n + m)
