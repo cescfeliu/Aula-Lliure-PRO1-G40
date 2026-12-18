@@ -14,7 +14,9 @@ Existeixen dues grans famílies d'algorismes:
 
 **Idea:** Si `v[0..i-1]` ja està ordenat, inserim `v[i]` al seu lloc desplaçant cap a la dreta els elements més grans:
 
-![Traça d'Insertion Sort](img/insertion_sort.svg)
+<p align="center">
+  <img src="img/insertion_sort.svg" alt="Traça d'Insertion Sort" />
+</p>
 
 ```cpp
 // pre: ---
@@ -45,7 +47,9 @@ void insertion_sort(vector<int>& v) {
 
 **Idea:** Al pas `i`, busquem la posició `pos_min` del mínim dins `v[i..n-1]` i l'intercanviem amb `v[i]`:
 
-![Traça de Selection Sort](img/selection_sort.svg)
+<p align="center">
+  <img src="img/selection_sort.svg" alt="Traça de Selection Sort" />
+</p>
 
 ```cpp
 // pre: ---
@@ -72,7 +76,9 @@ void selection_sort(vector<int>& v) {
 
 Donats dos vectors ordenats `u` (mida `n`) i `v` (mida `m`), podem fusionar-los en un sol vector ordenat en **`O(n + m)`** sense tornar a ordenar: mantenim un índex `i` per `u` i un índex `j` per `v`, i anem copiant el més petit dels dos.
 
-![Traça de Merge](img/merge.svg)
+<p align="center">
+  <img src="img/merge.svg" alt="Traça de Merge" />
+</p>
 
 ```cpp
 // pre: u i v estan ordenats de petit a gran
@@ -104,7 +110,9 @@ vector<int> merge_vectors(const vector<int>& u, const vector<int>& v) {
 1. **Cas base:** un tros de mida 0 o 1 (`esq >= dre`) ja està ordenat.
 2. **Cas recursiu:** ordena la meitat esquerra, ordena la meitat dreta i **fusiona** totes dues meitats amb `merge`.
 
-![Traça de Mergesort](img/mergesort.svg)
+<p align="center">
+  <img src="img/mergesort.svg" alt="Traça de Mergesort" />
+</p>
 
 ```cpp
 // pre: v[esq..mid] i v[mid+1..dre] estan ordenats de petit a gran
@@ -152,7 +160,9 @@ void mergesort(vector<int>& v, int esq, int dre) {
 
 En lloc de recórrer el vector d'un en un (`O(n)`), mirem l'element central `mid` i descartem la meitat on sabem segur que no pot ser `x`:
 
-![Traça de Cerca Binària](img/binary_search.svg)
+<p align="center">
+  <img src="img/binary_search.svg" alt="Traça de Cerca Binària" />
+</p>
 
 ### Versió iterativa
 

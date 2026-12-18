@@ -14,7 +14,9 @@ Existen dos grandes familias de algoritmos:
 
 **Idea:** Si `v[0..i-1]` ya está ordenado, insertamos `v[i]` en su sitio desplazando hacia la derecha los elementos mayores:
 
-![Traza de Insertion Sort](img/insertion_sort.svg)
+<p align="center">
+  <img src="img/insertion_sort.svg" alt="Traza de Insertion Sort" />
+</p>
 
 ```cpp
 // pre: ---
@@ -45,7 +47,9 @@ void insertion_sort(vector<int>& v) {
 
 **Idea:** En el paso `i`, buscamos la posición `pos_min` del mínimo dentro de `v[i..n-1]` y lo intercambiamos con `v[i]`:
 
-![Traza de Selection Sort](img/selection_sort.svg)
+<p align="center">
+  <img src="img/selection_sort.svg" alt="Traza de Selection Sort" />
+</p>
 
 ```cpp
 // pre: ---
@@ -72,7 +76,9 @@ void selection_sort(vector<int>& v) {
 
 Dados dos vectores ordenados `u` (tamaño `n`) y `v` (tamaño `m`), podemos fusionarlos en un solo vector ordenado en **`O(n + m)`** sin volver a ordenar: mantenemos un índice `i` para `u` y un índice `j` para `v`, y vamos copiando el menor de los dos.
 
-![Traza de Merge](img/merge.svg)
+<p align="center">
+  <img src="img/merge.svg" alt="Traza de Merge" />
+</p>
 
 ```cpp
 // pre: u y v están ordenados de menor a mayor
@@ -104,7 +110,9 @@ vector<int> merge_vectors(const vector<int>& u, const vector<int>& v) {
 1. **Caso base:** un trozo de tamaño 0 o 1 (`izq >= der`) ya está ordenado.
 2. **Caso recursivo:** ordena la mitad izquierda, ordena la mitad derecha y **fusiona** ambas mitades con `merge`.
 
-![Traza de Mergesort](img/mergesort.svg)
+<p align="center">
+  <img src="img/mergesort.svg" alt="Traza de Mergesort" />
+</p>
 
 ```cpp
 // pre: v[izq..mid] y v[mid+1..der] están ordenados de menor a mayor
@@ -152,7 +160,9 @@ void mergesort(vector<int>& v, int izq, int der) {
 
 En lugar de recorrer el vector uno a uno (`O(n)`), miramos el elemento central `mid` y descartamos la mitad donde sabemos seguro que no puede estar `x`:
 
-![Traza de Búsqueda Binaria](img/binary_search.svg)
+<p align="center">
+  <img src="img/binary_search.svg" alt="Traza de Búsqueda Binaria" />
+</p>
 
 ### Versión iterativa
 
