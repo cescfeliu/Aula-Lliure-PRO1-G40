@@ -2,14 +2,17 @@
 
 # PRO1 — Aula Lliure (G40) 💻
 
-Material de apoyo, apuntes resumidos y ejercicios resueltos para las sesiones de Aula Lliure de **Programación 1 (C++)** en la FIB.
+Material de apoyo, apuntes resumidos y ejercicios resueltos de las sesiones de Aula Lliure de **Programación 1 (C++)** en la FIB-UPC.
+
+> [!NOTE]
+> **Curso finalizado (2026-2027 Q1 — Grupo 40).** Este repositorio se mantiene público y completo como material de consulta y repaso para futuros estudiantes de PRO1.
 
 ---
 
 ## 🎯 ¿Qué encontrarás aquí?
 
-- **Apuntes sintéticos:** Resúmenes de cada bloque temático centrando el foco en los conceptos clave que suelen generar más confusiones en clase.
-- **Ejercicios resueltos:** Problemas típicos de examen y del [Jutge.org](https://jutge.org/) trabajados en clase.
+- **Apuntes sintéticos (bilingües):** Resúmenes claros de cada bloque temático con diagramas visuales y el foco puesto en los conceptos clave y los errores habituales.
+- **Ejercicios resueltos y comentados:** Problemas del [Jutge.org](https://jutge.org/) ordenados de menor a mayor dificultad, con comentarios paso a paso y enlace directo a cada enunciado.
 
 ---
 
@@ -28,19 +31,9 @@ Material de apoyo, apuntes resumidos y ejercicios resueltos para las sesiones de
 
 ---
 
-## 📍 Sesiones Presenciales
+## 📌 Sobre el repositorio
 
-| Aula | Día de clase | Horario |
-| :--- | :--- | :--- |
-| B5S202 | Viernes | 12:00h - 14:00h |
-
-Las sesiones son abiertas: puedes venir a hacer ejercicios del [Jutge.org](https://jutge.org/), repasar teoría o traer código que te dé problemas (*Wrong Answer*, bucles infinitos, *Segmentation Fault*, etc.) y lo miramos en la pizarra o en la pantalla.
-
----
-
-### 💬 Dudas y Contacto
-
-Si te quedas atascado/a en un ejercicio fuera del horario de clase, puedes abrir un Issue en este repositorio con el código del problema del Jutge y tu código, o traerlo apuntado el viernes al aula.
+Este material se elaboró para las sesiones presenciales de Aula Lliure de PRO1 del cuatrimestre **2026-2027 Q1** (G40, FIB-UPC). Una vez finalizado el curso, el repositorio queda cerrado y disponible en abierto como guía de estudio y repaso para los exámenes y ejercicios del [Jutge.org](https://jutge.org/).
 
 ---
 

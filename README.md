@@ -2,14 +2,17 @@
 
 # PRO1 — Aula Lliure (G40) 💻
 
-Material de suport, apunts resumits i exercicis resolts per a les sessions d'Aula Lliure de **Programació 1 (C++)** a la FIB.
+Material de suport, apunts resumits i exercicis resolts de les sessions d'Aula Lliure de **Programació 1 (C++)** a la FIB-UPC.
+
+> [!NOTE]
+> **Curs finalitzat (2026-2027 Q1 — Grup 40).** Aquest repositori es manté públic i complet com a material de consulta i repàs per a futurs estudiants de PRO1.
 
 ---
 
 ## 🎯 Què hi trobaràs aquí?
 
-- **Apunts sintètics:** Resums de cada bloc temàtic centrant el focus en els conceptes clau que solen portar més confusions a classe.
-- **Exercicis resolts:** Problemes típics d'examen i del [Jutge.org](https://jutge.org/) treballats a classe.
+- **Apunts sintètics (bilingües):** Resums clars de cada bloc temàtic amb diagrames visuals i el focus posat en els conceptes clau i els errors habituals.
+- **Exercicis resolts i comentats:** Problemes del [Jutge.org](https://jutge.org/) ordenats de menor a major dificultat, amb comentaris pas a pas i enllaç directe a cada enunciat.
 
 ---
 
@@ -28,19 +31,9 @@ Material de suport, apunts resumits i exercicis resolts per a les sessions d'Aul
 
 ---
 
-## 📍 Sessions Presencials
+## 📌 Sobre el repositori
 
-| Aula | Dia de classe | Horari |
-| :--- | :--- | :--- |
-| B5S202 | Divendres | 12:00h - 14:00h |
-
-Les sessions són obertes: pots venir a fer exercicis del [Jutge.org](https://jutge.org/), repassar teoria o portar codi que et doni problemes (*Wrong Answer*, bucles infinits, *Segmentation Fault*, etc.) i ho mirem a la pissarra o a la pantalla.
-
----
-
-### 💬 Dubtes i Contacte
-
-Si et quedes encallat/da en un exercici fora de l'horari de classe, pots obrir un Issue en aquest repositori amb el codi del problema del Jutge i el teu codi, o portar-lo apuntat el divendres a l'aula.
+Aquest material es va elaborar per a les sessions presencials d'Aula Lliure de PRO1 del quadrimestre **2026-2027 Q1** (G40, FIB-UPC). Un cop acabat el curs, el repositori queda tancat i disponible en obert com a guia d'estudi i repàs de cara als exàmens i als exercicis del [Jutge.org](https://jutge.org/).
 
 ---
 
