@@ -5,7 +5,7 @@
 Material de apoyo, apuntes resumidos y ejercicios resueltos de las sesiones de Aula Lliure de **Programación 1 (C++)** en la FIB-UPC.
 
 > [!NOTE]
-> **Curso finalizado (2026-2027 Q1 — Grupo 40).** Este repositorio se mantiene público y completo como material de consulta y repaso para futuros estudiantes de PRO1.
+> **Curso finalizado (2026-2027 Q1 — Grupo 40).** Este contenido corresponde al curso 2026-2027 Q1 y **no se actualiza**, pero se mantiene público como material de consulta y repaso para futuros estudiantes de PRO1.
 
 ---
 
@@ -33,7 +33,7 @@ Material de apoyo, apuntes resumidos y ejercicios resueltos de las sesiones de A
 
 ## 📌 Sobre el repositorio
 
-Este material se elaboró para las sesiones presenciales de Aula Lliure de PRO1 del cuatrimestre **2026-2027 Q1** (G40, FIB-UPC). Una vez finalizado el curso, el repositorio queda cerrado y disponible en abierto como guía de estudio y repaso para los exámenes y ejercicios del [Jutge.org](https://jutge.org/).
+Este material corresponde a las sesiones presenciales de Aula Lliure de PRO1 del cuatrimestre **2026-2027 Q1** (G40, FIB-UPC). Una vez finalizado el curso, el repositorio **no recibe nuevas actualizaciones**, pero se mantiene disponible en abierto como guía de estudio y repaso para los exámenes y ejercicios del [Jutge.org](https://jutge.org/).
 
 ---
 
